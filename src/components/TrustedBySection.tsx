@@ -60,7 +60,16 @@ export function TrustedBySection() {
                 strokeWidth="1.8"
                 strokeLinejoin="round"
               />
-              <circle cx="12" cy="12" r="3" stroke="#103492" strokeWidth="1.8" />
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+                stroke="#103492"
+                strokeWidth="1.6"
+                strokeDasharray="6 4"
+                className="b360-hicon-orbit"
+              />
+              <circle cx="12" cy="12" r="1.6" fill="#103492" />
             </svg>
           </span>
           <h2 id="trusted-by-heading" className="b360-section-heading">
@@ -68,7 +77,7 @@ export function TrustedBySection() {
           </h2>
         </div>
         <p className="b360-section-subtitle">
-          Authorized channel partner for India&apos;s leading real estate developers.
+          Preferred real estate consultants for India&apos;s leading developers.
         </p>
       </div>
 

@@ -1,132 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
+import { PROJECTS_DATA } from '../data/projects';
 
-interface FeaturedProject {
-  id: string;
-  name: string;
-  area: string;
-  specs: string;
-  price: string;
-  status: string;
-  builder: string;
-  image: string;
-  imageAlt: string;
+interface FeaturedProjectsSectionProps {
+  onNavigate?: (path: string) => void;
 }
 
-const FEATURED_PROJECTS: FeaturedProject[] = [
-  {
-    id: 'veranda-residences',
-    name: 'The Veranda Residences',
-    area: 'Indiranagar, Bengaluru',
-    specs: '3 & 4 BHK · 2,150 - 3,400 SQ. FT.',
-    price: '₹3.8 Cr Onwards',
-    status: 'New Launch',
-    builder: 'Prestige Group',
-    image:
-      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=80',
-    imageAlt: 'The Veranda Residences high-rise apartment tower in Indiranagar',
-  },
-  {
-    id: 'aurelia-villas',
-    name: 'Aurelia Courtyard Villas',
-    area: 'Sarjapur, Bengaluru',
-    specs: '4 & 5 BHK · 3,600 - 4,850 SQ. FT.',
-    price: '₹5.2 Cr Onwards',
-    status: 'Limited Units',
-    builder: 'Sobha Limited',
-    image:
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80',
-    imageAlt: 'Aurelia Courtyard Villas luxury gated homes',
-  },
-  {
-    id: 'one-horizon-tower',
-    name: 'One Horizon Tower',
-    area: 'Golf Course Rd, Gurugram',
-    specs: 'Grade-A Offices · 2,500 - 12,000 SQ. FT.',
-    price: '₹4.6 Cr Onwards',
-    status: 'Pre-Leased',
-    builder: 'DLF Limited',
-    image:
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80',
-    imageAlt: 'One Horizon Tower commercial glass office facade',
-  },
-  {
-    id: 'bayview-crest',
-    name: 'Bayview Crest',
-    area: 'Worli Sea Face, Mumbai',
-    specs: '3 & 4 BHK · 1,980 - 3,250 SQ. FT.',
-    price: '₹8.9 Cr Onwards',
-    status: 'Ready to Move',
-    builder: 'Godrej Properties',
-    image:
-      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80',
-    imageAlt: 'Bayview Crest luxury waterfront residences in Mumbai',
-  },
-  {
-    id: 'terraces-jubilee',
-    name: 'The Terraces at Jubilee',
-    area: 'Jubilee Hills, Hyderabad',
-    specs: '4 BHK Sky Homes · 3,100 - 4,200 SQ. FT.',
-    price: '₹4.1 Cr Onwards',
-    status: 'New Launch',
-    builder: 'Brigade Group',
-    image:
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80',
-    imageAlt: 'The Terraces at Jubilee modern architectural residence',
-  },
-  {
-    id: 'bandra-atrium',
-    name: 'Bandra Business Atrium',
-    area: 'BKC, Mumbai',
-    specs: 'Commercial Suites · 1,800 - 8,500 SQ. FT.',
-    price: '₹6.4 Cr Onwards',
-    status: 'High Yield',
-    builder: 'Prestige Group',
-    image:
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80',
-    imageAlt: 'Bandra Business Atrium modern Grade-A commercial workspace',
-  },
-  {
-    id: 'whitefield-canopy',
-    name: 'Whitefield Canopy',
-    area: 'Whitefield, Bengaluru',
-    specs: '3 & 4 BHK · 1,640 - 2,780 SQ. FT.',
-    price: '₹2.4 Cr Onwards',
-    status: 'Pre-Launch',
-    builder: 'Brigade Group',
-    image:
-      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=80',
-    imageAlt: 'Whitefield Canopy contemporary residential development',
-  },
-  {
-    id: 'sovereign-golf-villas',
-    name: 'Sovereign Golf Villas',
-    area: 'DLF Phase 5, Gurugram',
-    specs: '5 BHK Villas · 4,800 - 6,400 SQ. FT.',
-    price: '₹11.5 Cr Onwards',
-    status: 'Exclusive',
-    builder: 'DLF Limited',
-    image:
-      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80',
-    imageAlt: 'Sovereign Golf Villas luxury estate exterior',
-  },
-  {
-    id: 'financial-district-hub',
-    name: 'Financial District Hub',
-    area: 'Nanakramguda, Hyderabad',
-    specs: 'Office Floors · 3,200 - 15,000 SQ. FT.',
-    price: '₹3.9 Cr Onwards',
-    status: 'Pre-Leased',
-    builder: 'Sobha Limited',
-    image:
-      'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=900&q=80',
-    imageAlt: 'Financial District Hub modern commercial tower',
-  },
-];
+const FEATURED_PROJECTS = PROJECTS_DATA.slice(0, 9);
 
 const CARDS_PER_PAGE = 3;
 const TOTAL_PAGES = Math.ceil(FEATURED_PROJECTS.length / CARDS_PER_PAGE);
 
-export function FeaturedProjectsSection() {
+export function FeaturedProjectsSection({
+  onNavigate,
+}: FeaturedProjectsSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [page, setPage] = useState(0);
@@ -191,6 +77,7 @@ export function FeaturedProjectsSection() {
                   strokeWidth="1.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  className="b360-hicon-tower"
                 />
                 <path
                   d="M2.5 20H21.5"
@@ -199,10 +86,18 @@ export function FeaturedProjectsSection() {
                   strokeLinecap="round"
                 />
                 <path
-                  d="M7.5 10V11.5M7.5 14V15.5M15 11.5V13M15 15.5V17"
+                  d="M7.5 10V11.5M7.5 14V15.5"
                   stroke="#103492"
                   strokeWidth="1.8"
                   strokeLinecap="round"
+                  className="b360-hicon-fade"
+                />
+                <path
+                  d="M15 11.5V13M15 15.5V17"
+                  stroke="#103492"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  className="b360-hicon-fade b360-hicon-d1"
                 />
               </svg>
             </span>
@@ -265,7 +160,9 @@ export function FeaturedProjectsSection() {
                       fill="currentColor"
                     />
                   </svg>
-                  <span>{project.area}</span>
+                  <span>
+                    {project.locality}, {project.city}
+                  </span>
                 </div>
               </div>
 
@@ -274,10 +171,19 @@ export function FeaturedProjectsSection() {
               <div className="b360-project-footer">
                 <div className="b360-project-price-block">
                   <span className="b360-project-price-label">Starting Price</span>
-                  <span className="b360-project-price">{project.price}</span>
+                  <span className="b360-project-price">{project.priceLabel}</span>
                 </div>
 
-                <a href={`#${project.id}`} className="b360-view-btn">
+                <a
+                  href={`/projects/${project.id}`}
+                  className="b360-view-btn"
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      onNavigate(`/projects/${project.id}`);
+                    }
+                  }}
+                >
                   <span>View Now</span>
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path

@@ -3,13 +3,12 @@ import { VStack } from '@astryxdesign/core/VStack';
 import { BlueSectionBackdrop } from './BlueSectionBackdrop';
 
 interface StatItem {
-  id: string;
+  id: 'partners' | 'volume' | 'verified';
   target: number;
   prefix?: string;
   suffix?: string;
   label: string;
   description: string;
-  icon: 'partners' | 'volume' | 'verified';
 }
 
 const STATS: StatItem[] = [
@@ -19,8 +18,7 @@ const STATS: StatItem[] = [
     suffix: '+',
     label: 'Tier-1 Developer Partners',
     description:
-      'Direct channel mandates with India’s premier builders for priority unit selection.',
-    icon: 'partners',
+      'Direct developer partnerships with India’s premier builders for priority unit selection.',
   },
   {
     id: 'volume',
@@ -30,7 +28,6 @@ const STATS: StatItem[] = [
     label: 'Asset Value Advised',
     description:
       'Across luxury apartments, gated villa enclaves, and Grade-A commercial spaces.',
-    icon: 'volume',
   },
   {
     id: 'verified',
@@ -39,65 +36,234 @@ const STATS: StatItem[] = [
     label: 'RERA-Verified & Zero Fee',
     description:
       'Transparent documentation and direct developer pricing with zero buyer brokerage.',
-    icon: 'verified',
   },
 ];
 
-function StatIcon({ type }: { type: StatItem['icon'] }) {
+function CardAnimatedSvg({ type }: { type: StatItem['id'] }) {
   if (type === 'partners') {
     return (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path
-          d="M3 21H21M5 21V7L12 3L19 7V21"
-          stroke="#09090B"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M9 12H15M9 16H15"
+      <svg viewBox="0 0 320 150" className="b360-why-svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="b360HubGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#103492" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#103492" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        {/* Subtle grid */}
+        <g stroke="#103492" strokeOpacity="0.08" strokeWidth="1">
+          <line x1="20" y1="38" x2="300" y2="38" strokeDasharray="3 5" />
+          <line x1="20" y1="75" x2="300" y2="75" strokeDasharray="3 5" />
+          <line x1="20" y1="112" x2="300" y2="112" strokeDasharray="3 5" />
+        </g>
+
+        {/* Connection paths from developer nodes to center hub */}
+        <g fill="none" stroke="#103492" strokeOpacity="0.22" strokeWidth="1.5">
+          <path d="M68 40 C110 40, 120 75, 160 75" />
+          <path d="M68 110 C110 110, 120 75, 160 75" />
+          <path d="M252 40 C210 40, 200 75, 160 75" />
+          <path d="M252 110 C210 110, 200 75, 160 75" />
+        </g>
+
+        {/* Animated data/mandate flow lines */}
+        <g fill="none" stroke="#103492" strokeWidth="2" strokeLinecap="round" strokeDasharray="6 18">
+          <path d="M68 40 C110 40, 120 75, 160 75" className="b360-svg-flow" />
+          <path d="M68 110 C110 110, 120 75, 160 75" className="b360-svg-flow b360-flow-d1" />
+          <path d="M252 40 C210 40, 200 75, 160 75" className="b360-svg-flow b360-flow-d2" />
+          <path d="M252 110 C210 110, 200 75, 160 75" className="b360-svg-flow b360-flow-d3" />
+        </g>
+
+        {/* Outer Developer Nodes */}
+        {[
+          { x: 52, y: 40, label: 'PR' },
+          { x: 52, y: 110, label: 'SB' },
+          { x: 268, y: 40, label: 'BG' },
+          { x: 268, y: 110, label: 'DLF' },
+        ].map((node, i) => (
+          <g key={node.label} className={`b360-svg-node b360-node-${i + 1}`}>
+            <rect
+              x={node.x - 18}
+              y={node.y - 14}
+              width="36"
+              height="28"
+              rx="8"
+              fill="#FFFFFF"
+              stroke="#E4E4E7"
+              strokeWidth="1.2"
+            />
+            <text
+              x={node.x}
+              y={node.y + 4}
+              textAnchor="middle"
+              fontSize="10"
+              fontWeight="700"
+              fill="#09090B"
+            >
+              {node.label}
+            </text>
+          </g>
+        ))}
+
+        {/* Central Bridl360 Hub */}
+        <circle cx="160" cy="75" r="36" fill="url(#b360HubGlow)" />
+        <circle
+          cx="160"
+          cy="75"
+          r="24"
+          fill="none"
           stroke="#103492"
-          strokeWidth="1.8"
-          strokeLinecap="round"
+          strokeWidth="1.4"
+          className="b360-svg-pulse-ring"
         />
+        <circle cx="160" cy="75" r="20" fill="#103492" />
+        <text
+          x="160"
+          y="79"
+          textAnchor="middle"
+          fontSize="10"
+          fontWeight="700"
+          fill="#FFFFFF"
+          letterSpacing="0.04em"
+        >
+          360°
+        </text>
       </svg>
     );
   }
+
   if (type === 'volume') {
     return (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 320 150" className="b360-why-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="b360AreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#103492" stopOpacity="0.24" />
+            <stop offset="100%" stopColor="#103492" stopOpacity="0.0" />
+          </linearGradient>
+        </defs>
+
+        {/* Horizontal baselines */}
+        <g stroke="#E4E4E7" strokeWidth="1">
+          <line x1="28" y1="122" x2="292" y2="122" />
+          <line x1="28" y1="90" x2="292" y2="90" strokeDasharray="3 4" />
+          <line x1="28" y1="58" x2="292" y2="58" strokeDasharray="3 4" />
+        </g>
+
+        {/* Animated architectural bar columns */}
+        <g>
+          <rect x="44" y="96" width="18" height="26" rx="4" fill="#E4E4E7" className="b360-svg-bar b360-bar-1" />
+          <rect x="82" y="84" width="18" height="38" rx="4" fill="#CBD5E1" className="b360-svg-bar b360-bar-2" />
+          <rect x="120" y="72" width="18" height="50" rx="4" fill="#93C5FD" className="b360-svg-bar b360-bar-3" />
+          <rect x="158" y="60" width="18" height="62" rx="4" fill="#60A5FA" className="b360-svg-bar b360-bar-4" />
+          <rect x="196" y="46" width="18" height="76" rx="4" fill="#1E4EC7" className="b360-svg-bar b360-bar-5" />
+          <rect x="234" y="30" width="18" height="92" rx="4" fill="#103492" className="b360-svg-bar b360-bar-6" />
+        </g>
+
+        {/* Area fill + Trend Curve */}
         <path
-          d="M4 19L9.5 13.5L13.5 17.5L20 10"
-          stroke="#103492"
-          strokeWidth="1.9"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          d="M53 92 C100 84, 140 62, 180 50 C215 40, 235 30, 268 22 L268 122 L53 122 Z"
+          fill="url(#b360AreaGrad)"
         />
         <path
-          d="M15 10H20V15"
+          d="M53 92 C100 84, 140 62, 180 50 C215 40, 235 30, 268 22"
+          fill="none"
           stroke="#09090B"
-          strokeWidth="1.9"
+          strokeWidth="2.2"
           strokeLinecap="round"
-          strokeLinejoin="round"
+          className="b360-svg-curve"
         />
+
+        {/* Glowing peak indicator */}
+        <circle cx="268" cy="22" r="9" fill="none" stroke="#103492" strokeWidth="1.5" className="b360-svg-pulse-ring" />
+        <circle cx="268" cy="22" r="4.5" fill="#103492" stroke="#FFFFFF" strokeWidth="1.5" />
+
+        {/* Floating metric pill */}
+        <g className="b360-svg-float">
+          <rect x="206" y="12" width="52" height="20" rx="10" fill="#09090B" />
+          <text x="232" y="25.5" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#FFFFFF">
+            DIRECT
+          </text>
+        </g>
       </svg>
     );
   }
+
+  // 'verified'
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M12 3L19 6V12C19 16.5 15.8 19.9 12 21C8.2 19.9 5 16.5 5 12V6L12 3Z"
-        stroke="#09090B"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M9 12.2L11.2 14.4L15.5 10"
-        stroke="#103492"
-        strokeWidth="1.9"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg viewBox="0 0 320 150" className="b360-why-svg" aria-hidden="true">
+      {/* Document card */}
+      <g className="b360-svg-doc">
+        <rect
+          x="64"
+          y="20"
+          width="148"
+          height="110"
+          rx="12"
+          fill="#FFFFFF"
+          stroke="#E4E4E7"
+          strokeWidth="1.2"
+        />
+        {/* Document header bar */}
+        <rect x="80" y="34" width="60" height="7" rx="3.5" fill="#09090B" />
+        <rect x="80" y="48" width="112" height="5" rx="2.5" fill="#E4E4E7" />
+
+        {/* Animated checklist rows */}
+        {[
+          { y: 68, w: 86, cls: 'b360-chk-1' },
+          { y: 86, w: 96, cls: 'b360-chk-2' },
+          { y: 104, w: 74, cls: 'b360-chk-3' },
+        ].map((row) => (
+          <g key={row.y}>
+            <circle cx="85" cy={row.y} r="5.5" fill="#103492" fillOpacity="0.14" />
+            <path
+              d={`M82.5 ${row.y} L84.5 ${row.y + 2} L88 ${row.y - 2}`}
+              fill="none"
+              stroke="#103492"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className={row.cls}
+            />
+            <rect x="98" y={row.y - 2.5} width={row.w} height="5" rx="2.5" fill="#CBD5E1" />
+          </g>
+        ))}
+
+        {/* Sweeping verification scanner line */}
+        <line
+          x1="68"
+          y1="28"
+          x2="208"
+          y2="28"
+          stroke="#103492"
+          strokeWidth="2"
+          strokeOpacity="0.65"
+          className="b360-svg-scanner"
+        />
+      </g>
+
+      {/* Floating Shield-Check Seal */}
+      <g className="b360-svg-seal">
+        <circle
+          cx="228"
+          cy="78"
+          r="30"
+          fill="none"
+          stroke="#103492"
+          strokeWidth="1.4"
+          className="b360-svg-pulse-ring"
+        />
+        <path
+          d="M228 48 L252 58 V76 C252 92 241 104 228 109 C215 104 204 92 204 76 V58 L228 48 Z"
+          fill="#103492"
+        />
+        <path
+          d="M218 78 L225 85 L239 70"
+          fill="none"
+          stroke="#FFFFFF"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
     </svg>
   );
 }
@@ -135,7 +301,6 @@ export function WhyChooseSection() {
     const tick = (now: number) => {
       const elapsed = now - start;
       const progress = Math.min(elapsed / duration, 1);
-      // Ease-out cubic for smooth deceleration
       const eased = 1 - Math.pow(1 - progress, 3);
 
       setCounts(STATS.map((stat) => Math.round(stat.target * eased)));
@@ -174,6 +339,7 @@ export function WhyChooseSection() {
                 strokeWidth="1.9"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                className="b360-hicon-check"
               />
             </svg>
           </span>
@@ -189,23 +355,22 @@ export function WhyChooseSection() {
       <div className="b360-why-grid">
         {STATS.map((stat, idx) => (
           <article key={stat.id} className="b360-stat-card">
-            <VStack gap={3}>
-              <div className="b360-stat-top">
-                <span className="b360-stat-icon-wrap">
-                  <StatIcon type={stat.icon} />
-                </span>
-                <span className="b360-stat-bar" aria-hidden="true" />
-              </div>
+            <div className="b360-why-svg-stage">
+              <CardAnimatedSvg type={stat.id} />
+            </div>
 
-              <div className="b360-stat-value">
-                {stat.prefix ?? ''}
-                {counts[idx].toLocaleString('en-IN')}
-                {stat.suffix ?? ''}
-              </div>
+            <div className="b360-stat-content">
+              <VStack gap={2}>
+                <div className="b360-stat-value">
+                  {stat.prefix ?? ''}
+                  {counts[idx].toLocaleString('en-IN')}
+                  {stat.suffix ?? ''}
+                </div>
 
-              <h3 className="b360-stat-label">{stat.label}</h3>
-              <p className="b360-stat-desc">{stat.description}</p>
-            </VStack>
+                <h3 className="b360-stat-label">{stat.label}</h3>
+                <p className="b360-stat-desc">{stat.description}</p>
+              </VStack>
+            </div>
           </article>
         ))}
       </div>

@@ -138,19 +138,30 @@ export function LocalitiesSection() {
         <div className="b360-heading-row">
           <span className="b360-heading-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M12 21C12 21 18.5 14.8 18.5 9.8C18.5 6.04 15.59 3 12 3C8.41 3 5.5 6.04 5.5 9.8C5.5 14.8 12 21 12 21Z"
-                stroke="#09090B"
-                strokeWidth="1.8"
-                strokeLinejoin="round"
-              />
-              <circle
+              <ellipse
                 cx="12"
-                cy="9.8"
-                r="2.6"
+                cy="20"
+                rx="4.5"
+                ry="1.6"
                 stroke="#103492"
-                strokeWidth="1.8"
+                strokeWidth="1.4"
+                className="b360-hicon-radar"
               />
+              <g className="b360-hicon-pin-bob">
+                <path
+                  d="M12 19C12 19 18 13.5 18 9C18 5.5 15.3 3 12 3C8.7 3 6 5.5 6 9C6 13.5 12 19 12 19Z"
+                  stroke="#09090B"
+                  strokeWidth="1.8"
+                  strokeLinejoin="round"
+                />
+                <circle
+                  cx="12"
+                  cy="9"
+                  r="2.4"
+                  stroke="#103492"
+                  strokeWidth="1.8"
+                />
+              </g>
             </svg>
           </span>
           <h2 id="localities-heading" className="b360-section-heading">

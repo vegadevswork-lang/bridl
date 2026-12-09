@@ -2,6 +2,10 @@ import { VStack } from '@astryxdesign/core/VStack';
 import { Navbar } from './Navbar';
 import { ArchitecturalShowcase } from './ArchitecturalShowcase';
 
+interface HeroSectionProps {
+  onNavigate?: (path: string) => void;
+}
+
 const BUILDER_BADGES = [
   { id: 'prestige', name: 'Prestige Group', logo: '/assets/builders/prestige.svg' },
   { id: 'sobha', name: 'Sobha Limited', logo: '/assets/builders/sobha.svg' },
@@ -10,12 +14,12 @@ const BUILDER_BADGES = [
   { id: 'dlf', name: 'DLF Limited', logo: '/assets/builders/dlf.svg' },
 ];
 
-export function HeroSection() {
+export function HeroSection({ onNavigate }: HeroSectionProps) {
   return (
     <section className="b360-hero-root" id="top" aria-label="Bridl360 Hero">
       <div className="b360-arch-grid" aria-hidden="true" />
 
-      <Navbar />
+      <Navbar currentPath="/" onNavigate={onNavigate} />
 
       <div className="b360-hero-main">
         <VStack gap={6}>
@@ -32,10 +36,9 @@ export function HeroSection() {
           </h1>
 
           <p className="b360-subheadline">
-            Bridl360 connects discerning buyers and institutional investors with
-            premier residential apartments, private villas, and Grade-A
-            commercial spaces — backed by transparent advisory and direct
-            developer pricing.
+            Bridl360 is your dedicated real estate consultant in Hyderabad—helping
+            confused buyers and investors navigate apartments, villas, and
+            commercial spaces to buy directly with total clarity.
           </p>
 
           <div className="b360-cta-row">
@@ -43,8 +46,12 @@ export function HeroSection() {
               type="button"
               className="b360-btn-primary"
               onClick={() => {
-                const el = document.getElementById('developments');
-                el?.scrollIntoView({ behavior: 'smooth' });
+                if (onNavigate) {
+                  onNavigate('/projects');
+                } else {
+                  const el = document.getElementById('featured-projects');
+                  el?.scrollIntoView({ behavior: 'smooth' });
+                }
               }}
             >
               <span>Explore Developments</span>
@@ -63,7 +70,7 @@ export function HeroSection() {
               type="button"
               className="b360-btn-secondary"
               onClick={() => {
-                const el = document.getElementById('developments');
+                const el = document.getElementById('why-bridl360');
                 el?.scrollIntoView({ behavior: 'smooth' });
               }}
             >
@@ -84,7 +91,7 @@ export function HeroSection() {
               ))}
             </div>
             <p className="b360-builder-trust-text">
-              Authorized channel partner for <strong>40+ Tier-1 builders</strong>
+              Trusted real estate consultants for <strong>40+ Tier-1 builders</strong>
             </p>
           </div>
         </VStack>

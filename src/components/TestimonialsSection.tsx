@@ -89,11 +89,25 @@ export function TestimonialsSection() {
                 strokeWidth="1.8"
                 strokeLinejoin="round"
               />
-              <path
-                d="M8.5 9.5H15.5M8.5 12.5H12.5"
+              <line
+                x1="8.5"
+                y1="9.5"
+                x2="15.5"
+                y2="9.5"
                 stroke="#103492"
                 strokeWidth="1.8"
                 strokeLinecap="round"
+                className="b360-hicon-line"
+              />
+              <line
+                x1="8.5"
+                y1="12.5"
+                x2="12.8"
+                y2="12.5"
+                stroke="#103492"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                className="b360-hicon-line b360-hicon-d1"
               />
             </svg>
           </span>

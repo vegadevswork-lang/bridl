@@ -45,9 +45,9 @@ export function FooterSection() {
               <span>Bridl360</span>
             </a>
             <p className="b360-footer-desc">
-              Authorized real estate channel partner connecting buyers and
-              institutional investors with premier apartments, villas, and
-              Grade-A commercial spaces.
+              Your trusted real estate consultant helping Hyderabad buyers and
+              investors choose and buy the right apartments, villas, and
+              Grade-A commercial spaces directly.
             </p>
           </div>
 
@@ -74,16 +74,16 @@ export function FooterSection() {
           <div className="b360-footer-col">
             <h3 className="b360-footer-col-title">Advisory Desk</h3>
             <ul className="b360-footer-links">
-              <li><span>Financial District, Hyderabad</span></li>
-              <li><a href="mailto:advisory@bridl360.com">advisory@bridl360.com</a></li>
-              <li><a href="tel:+914048203600">+91 40 4820 3600</a></li>
+              <li><span>KPHB Colony, Hyderabad</span></li>
+              <li><a href="mailto:connect@bridl360.in">connect@bridl360.in</a></li>
+              <li><a href="tel:+919966696961">+91 99666 96961</a></li>
             </ul>
           </div>
         </div>
 
         <div className="b360-footer-bottom">
           <span>© 2026 Bridl360 Advisory. All rights reserved.</span>
-          <span>RERA Registered Channel Partner · Zero Buyer Brokerage</span>
+          <span>RERA Registered Real Estate Consultants · Zero Buyer Brokerage</span>
         </div>
       </div>
     </footer>

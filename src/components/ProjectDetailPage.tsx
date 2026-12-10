@@ -194,6 +194,9 @@ export function ProjectDetailPage({
                 </div>
 
                 <div className="b360-enquiry-specs-line">{project.specs}</div>
+                <p style={{ fontSize: '12px', color: '#52525b', margin: '0 0 14px', lineHeight: 1.45 }}>
+                  Verify the TS-RERA ID before booking. Zero buyer brokerage.
+                </p>
 
                 {!isFormOpen && !isSubmitted && (
                   <button
@@ -217,7 +220,7 @@ export function ProjectDetailPage({
                 {isFormOpen && !isSubmitted && (
                   <form onSubmit={handleEnquirySubmit} className="b360-enquiry-form">
                     <div className="b360-enquiry-form-title">
-                      Request Floor Plans &amp; Direct Pricing
+                      Get Floor Plans &amp; Direct Builder Price
                     </div>
 
                     <label className="b360-form-field">

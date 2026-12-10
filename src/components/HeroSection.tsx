@@ -25,20 +25,20 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
         <VStack gap={6}>
           <h1 className="b360-headline">
             <span className="b360-headline-line">
-              <span className="b360-headline-inner">Curated Spaces.</span>
+              <span className="b360-headline-inner">Trusted Property</span>
             </span>
             <span className="b360-headline-line">
-              <span className="b360-headline-inner">Direct Developer</span>
+              <span className="b360-headline-inner">Consultants in</span>
             </span>
             <span className="b360-headline-line">
-              <span className="b360-headline-inner">Access.</span>
+              <span className="b360-headline-inner">Hyderabad.</span>
             </span>
           </h1>
 
           <p className="b360-subheadline">
-            Bridl360 is your dedicated real estate consultant in Hyderabad—helping
-            confused buyers and investors navigate apartments, villas, and
-            commercial spaces to buy directly with total clarity.
+            Confused by too many agents and builder claims? We listen to what
+            you need, pick RERA-approved flats, villas, and offices, and charge
+            zero buyer brokerage.
           </p>
 
           <div className="b360-cta-row">
@@ -54,7 +54,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                 }
               }}
             >
-              <span>Explore Developments</span>
+              <span>See Hyderabad Homes</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path
                   d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
@@ -70,11 +70,15 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
               type="button"
               className="b360-btn-secondary"
               onClick={() => {
-                const el = document.getElementById('why-bridl360');
-                el?.scrollIntoView({ behavior: 'smooth' });
+                if (onNavigate) {
+                  onNavigate('/contact');
+                } else {
+                  const el = document.getElementById('why-bridl360');
+                  el?.scrollIntoView({ behavior: 'smooth' });
+                }
               }}
             >
-              <span>Partner With Us</span>
+              <span>Book a Free Call</span>
             </button>
           </div>
 
@@ -91,7 +95,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
               ))}
             </div>
             <p className="b360-builder-trust-text">
-              Trusted real estate consultants for <strong>40+ Tier-1 builders</strong>
+              Official channel partner for <strong>40+ top builders</strong> in Hyderabad
             </p>
           </div>
         </VStack>

@@ -16,26 +16,26 @@ const STATS: StatItem[] = [
     id: 'partners',
     target: 40,
     suffix: '+',
-    label: 'Tier-1 Developer Partners',
+    label: 'Top Builder Partners',
     description:
-      'Direct developer partnerships with India’s premier builders for priority unit selection.',
+      'We work directly with 40+ trusted builders in Hyderabad so you get first-hand unit choices.',
   },
   {
     id: 'volume',
     target: 1200,
     prefix: '₹',
     suffix: '+ Cr',
-    label: 'Asset Value Advised',
+    label: 'Property Value Guided',
     description:
-      'Across luxury apartments, gated villa enclaves, and Grade-A commercial spaces.',
+      'We have helped buyers and investors pick flats, villas, and offices worth over ₹1,200 Cr.',
   },
   {
     id: 'verified',
     target: 100,
     suffix: '%',
-    label: 'RERA-Verified & Zero Fee',
+    label: 'RERA-Checked & Zero Fee',
     description:
-      'Transparent documentation and direct developer pricing with zero buyer brokerage.',
+      'RERA is the government rule that protects buyers. We check papers upfront and charge zero buyer brokerage.',
   },
 ];
 

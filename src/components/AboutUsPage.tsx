@@ -95,20 +95,20 @@ export function AboutUsPage({ onNavigate }: AboutUsPageProps) {
             </div>
 
             <h1 className="b360-about-title">
-              Trusted Real Estate Consultants. Clarity Before You Buy.
+              Your Trusted Real Estate Channel Partner in Hyderabad.
             </h1>
 
             <p className="b360-about-lead">
-              Hyderabad offers hundreds of residential and commercial launches—leaving
-              most buyers overwhelmed. When you walk into <strong>Bridl360</strong>,
-              our first step isn&apos;t pitching a building; it&apos;s{' '}
-              <strong>consulting with you</strong>.
+              Hyderabad has hundreds of new flats and villas. Most buyers feel
+              confused by pushy sales calls and confusing terms. When you walk
+              into <strong>Bridl360</strong>, we don&apos;t pitch a building
+              first — we sit down and listen.
             </p>
             <p className="b360-about-body">
-              As dedicated real estate consultants headquartered at KPHB Colony,
-              Hyderabad, we listen to your lifestyle, budget, and investment goals,
-              curate the right apartments, villas, or commercial spaces, and help
-              you buy directly through us with zero buyer brokerage.
+              As a RERA-registered real estate channel partner in Hyderabad
+              ([TS-RERA Registration Number]), we understand your budget and
+              family needs first. Then we show you verified homes and help you
+              buy directly with zero buyer brokerage.
             </p>
 
             <div className="b360-cta-row">
@@ -440,12 +440,12 @@ export function AboutUsPage({ onNavigate }: AboutUsPageProps) {
                   <span className="b360-s-dot" aria-hidden="true" />
                 </div>
                 <div className="b360-s-title-row">
-                  <h3 className="b360-s-title">Confident Direct Ownership</h3>
+                  <h3 className="b360-s-title">Buy Directly With Zero Fee</h3>
                   <span className="b360-s-pill">0% Brokerage</span>
                 </div>
                 <p className="b360-s-desc">
-                  Buy directly through Bridl360 at transparent developer
-                  pricing—with full legal and handover support.
+                  Buy directly through Bridl360 at the builder&apos;s official
+                  price. We help with paperwork until registration and handover.
                 </p>
                 <div className="b360-s-svg-mini">
                   <svg viewBox="0 0 280 110" className="b360-why-svg" aria-hidden="true">
@@ -471,10 +471,12 @@ export function AboutUsPage({ onNavigate }: AboutUsPageProps) {
           <div className="b360-about-hq-copy">
             <span className="b360-about-kicker">HYDERABAD CONSULTATION OFFICE</span>
             <h2 className="b360-section-heading" style={{ marginTop: '6px' }}>
-              Meet Our Consultants in Person
+              Visit Our Hyderabad Consultation Office
             </h2>
             <p className="b360-about-body" style={{ marginTop: '10px' }}>
-              303, JNTU Road, beside Nexus Mall, KPHB Colony, Hyderabad, Telangana.
+              Bridl360, 303, JNTU Rd, beside Nexus Mall, Kukatpally Housing
+              Board Colony, K P H B Phase 6, Kukatpally, Hyderabad, Telangana
+              500085. Open daily: 9:30 AM – 6:00 PM.
             </p>
             <div className="b360-cta-row" style={{ marginTop: '18px' }}>
               <button

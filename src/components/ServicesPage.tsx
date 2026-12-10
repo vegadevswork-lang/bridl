@@ -60,12 +60,12 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           </div>
 
           <h1 className="b360-services-title">
-            End-to-End Real Estate Advisory, Engineered for Clarity.
+            Real Estate Services in Hyderabad, Built Around You.
           </h1>
           <p className="b360-services-sub">
-            From your very first consultation in Hyderabad to home loan
-            sanction, NRI cross-border execution, and post-handover support—every
-            stage is handled under one roof.
+            From your first property talk in Hyderabad to home loans, NRI help,
+            interiors, and registration, our real estate services in Hyderabad
+            guide you at every step with zero buyer brokerage.
           </p>
         </div>
       </section>
@@ -79,18 +79,18 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       >
         <div className="b360-srv-container">
           <div className="b360-srv-copy b360-srv-copy-accent">
-            <span className="b360-srv-num">01 · CORE ADVISORY</span>
+            <span className="b360-srv-num">01 · PROPERTY ADVICE</span>
             <h2 className="b360-srv-heading">Real Estate Consulting</h2>
             <p className="b360-srv-desc">
-              Hyderabad&apos;s market moves fast across dozens of micro-markets.
-              Our consultants start by understanding your family needs, commute,
-              and financial horizon—then benchmark projects on RERA standing,
-              builder track record, and 5-year appreciation potential.
+              Hyderabad has hundreds of new projects. We start by listening to
+              your family needs, daily commute, and budget. Then we check RERA
+              papers and builder track records before showing you the best fits.
+              (RERA is the government rule that protects your booking.)
             </p>
             <ul className="b360-srv-list">
-              <li>1-on-1 requirement discovery &amp; budget mapping</li>
-              <li>Side-by-side comparison across 40+ Tier-1 developers</li>
-              <li>Guided site tours &amp; direct builder pricing with 0% brokerage</li>
+              <li>1-on-1 call to understand your budget and family needs</li>
+              <li>Clear side-by-side comparison across 40+ trusted builders</li>
+              <li>Arranged site visits and direct builder pricing with zero buyer fee</li>
             </ul>
             <button
               type="button"
@@ -98,7 +98,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               style={{ width: 'fit-content' }}
               onClick={() => onNavigate('/projects')}
             >
-              <span>Explore Curated Projects</span>
+              <span>See Hyderabad Homes</span>
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -271,18 +271,17 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           </div>
 
           <div className="b360-srv-copy b360-srv-copy-accent">
-            <span className="b360-srv-num">02 · FINANCING ADVISORY</span>
+            <span className="b360-srv-num">02 · HOME LOANS</span>
             <h2 className="b360-srv-heading">Home Loan Consultation</h2>
             <p className="b360-srv-desc">
-              Securing the right interest rate and disbursement schedule matters
-              as much as picking the right home. Our finance desk compares
-              offers across India&apos;s top public and private banks to lock in
-              your lowest ROI.
+              Getting the right loan rate matters just as much as picking the
+              right home. Our finance team compares offers from top Indian banks
+              so you lock in a low monthly EMI (your fixed monthly payment).
             </p>
             <ul className="b360-srv-list">
-              <li>Multi-bank interest rate &amp; processing fee comparison</li>
-              <li>Pre-sanction eligibility check before booking</li>
-              <li>Doorstep documentation &amp; builder-linked disbursement coordination</li>
+              <li>Compare interest rates and processing fees across top banks</li>
+              <li>Check your loan eligibility before you pay any booking amount</li>
+              <li>Paperwork pickup and timely bank payout coordination</li>
             </ul>
             <button
               type="button"
@@ -308,18 +307,17 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       >
         <div className="b360-srv-container">
           <div className="b360-srv-copy b360-srv-copy-accent">
-            <span className="b360-srv-num">03 · GLOBAL DESK</span>
+            <span className="b360-srv-num">03 · NRI HELP DESK</span>
             <h2 className="b360-srv-heading">NRI Services</h2>
             <p className="b360-srv-desc">
-              Investing in Hyderabad from the US, UK, UAE, or Singapore
-              shouldn&apos;t require multiple flights. Bridl360 acts as your
-              on-ground fiduciary—conducting live video site walkthroughs,
-              FEMA-compliant NRE/NRO structuring, and Power of Attorney execution.
+              Buying a home in Hyderabad from the US, UK, UAE, or Singapore? You
+              don&apos;t need to fly down for every step. We do live video site
+              tours and guide you on NRE/NRO accounts and Power of Attorney.
             </p>
             <ul className="b360-srv-list">
-              <li>Live HD video walkthroughs &amp; construction progress audits</li>
-              <li>FEMA-compliant NRE/NRO banking &amp; repatriation guidance</li>
-              <li>Digital Power of Attorney (POA) &amp; remote registration support</li>
+              <li>Live HD video walkthroughs and construction progress updates</li>
+              <li>Simple guidance on NRE/NRO payments and tax rules</li>
+              <li>Help with Power of Attorney and remote property registration</li>
             </ul>
             <button
               type="button"
@@ -409,14 +407,191 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
         </div>
       </section>
 
-      {/* SERVICE 04: After Sales Assistance (White #FFFFFF) */}
+      {/* SERVICE 04: Interior Design Services (White #FFFFFF) */}
+      <section
+        ref={setRowRef('interiors')}
+        data-service-id="interiors"
+        data-visible={!!visibleRows['interiors']}
+        className="b360-srv-row b360-srv-white"
+      >
+        <div className="b360-srv-container b360-srv-reversed">
+          <div className="b360-srv-visual">
+            <svg viewBox="0 0 500 340" className="b360-srv-svg b360-srv-svg-shadow" aria-hidden="true">
+              <defs>
+                <pattern id="srv-int-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#F1F5F9" strokeWidth="0.9" />
+                </pattern>
+                <linearGradient id="srv-int-scan" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#103492" stopOpacity="0" />
+                  <stop offset="50%" stopColor="#103492" stopOpacity="0.16" />
+                  <stop offset="100%" stopColor="#103492" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+
+              <rect x="0" y="0" width="500" height="340" rx="20" fill="#FFFFFF" />
+              <rect x="16" y="16" width="468" height="308" rx="14" fill="url(#srv-int-grid)" stroke="#E2E8F0" strokeWidth="1" />
+
+              {/* Header Bar */}
+              <rect x="34" y="30" width="432" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" strokeWidth="1" />
+              <text x="48" y="52" fontSize="10.5" fontWeight="700" fill="#09090B" letterSpacing="0.06em">
+                SPATIAL &amp; MATERIAL SPECIFICATION · TURNKEY STUDIO
+              </text>
+              <rect x="376" y="38" width="78" height="20" rx="10" fill="#103492" fillOpacity="0.1" />
+              <text x="415" y="51.5" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#103492">
+                3D + BOQ READY
+              </text>
+
+              {/* Left Panel: Architectural Interior Floorplan */}
+              <rect x="34" y="80" width="252" height="226" rx="12" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.2" />
+
+              {/* Outer structural walls */}
+              <rect x="52" y="102" width="216" height="162" fill="#F8FAFC" stroke="#09090B" strokeWidth="2.2" />
+
+              {/* Internal room partitions */}
+              <line x1="158" y1="102" x2="158" y2="202" stroke="#09090B" strokeWidth="1.6" />
+              <line x1="52" y1="202" x2="210" y2="202" stroke="#09090B" strokeWidth="1.6" />
+              <line x1="210" y1="202" x2="210" y2="264" stroke="#09090B" strokeWidth="1.6" />
+
+              {/* Door swing arcs */}
+              <path d="M 158 176 A 20 20 0 0 1 178 196" fill="none" stroke="#103492" strokeWidth="1" strokeDasharray="3 2" />
+              <path d="M 118 202 A 18 18 0 0 0 136 220" fill="none" stroke="#103492" strokeWidth="1" strokeDasharray="3 2" />
+
+              {/* Living lounge & sofa outline */}
+              <rect x="64" y="114" width="62" height="22" rx="3" fill="#FFFFFF" stroke="#103492" strokeWidth="1.2" />
+              <rect x="76" y="146" width="38" height="18" rx="2" fill="#103492" fillOpacity="0.08" stroke="#94A3B8" strokeWidth="1" />
+              <text x="104" y="186" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#64748B" letterSpacing="0.06em">
+                LIVING LOUNGE
+              </text>
+
+              {/* Master Suite & Bed outline */}
+              <rect x="176" y="114" width="76" height="52" rx="3" fill="#FFFFFF" stroke="#103492" strokeWidth="1.2" />
+              <rect x="184" y="118" width="26" height="14" rx="2" fill="#103492" fillOpacity="0.12" />
+              <rect x="218" y="118" width="26" height="14" rx="2" fill="#103492" fillOpacity="0.12" />
+              <text x="214" y="186" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#64748B" letterSpacing="0.06em">
+                MASTER SUITE
+              </text>
+
+              {/* Modular Kitchen Island */}
+              <rect x="66" y="216" width="108" height="14" rx="2" fill="#FFFFFF" stroke="#09090B" strokeWidth="1.1" />
+              <rect x="84" y="238" width="66" height="14" rx="2" fill="#103492" fillOpacity="0.1" stroke="#103492" strokeWidth="1.1" />
+              <text x="128" y="258" textAnchor="middle" fontSize="8" fontWeight="700" fill="#64748B" letterSpacing="0.05em">
+                MODULAR KITCHEN
+              </text>
+
+              {/* Dimension callout line */}
+              <line x1="52" y1="282" x2="268" y2="282" stroke="#103492" strokeWidth="1" />
+              <line x1="52" y1="278" x2="52" y2="286" stroke="#103492" strokeWidth="1" />
+              <line x1="268" y1="278" x2="268" y2="286" stroke="#103492" strokeWidth="1" />
+              <rect x="122" y="275" width="76" height="14" rx="4" fill="#FFFFFF" />
+              <text x="160" y="285" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#103492">
+                2,480 SQ. FT.
+              </text>
+
+              {/* Animated Blueprint Scan Beam */}
+              <rect x="52" y="102" width="26" height="162" fill="url(#srv-int-scan)" className="b360-srv-floor-scan" />
+
+              {/* Lighting / Acoustic Focal Nodes */}
+              <circle cx="95" cy="155" r="4.5" fill="#103492" className="b360-svg-node" />
+              <circle cx="214" cy="148" r="4.5" fill="#103492" className="b360-svg-node b360-node-2" />
+              <circle cx="117" cy="245" r="4.5" fill="#103492" className="b360-svg-node b360-node-3" />
+
+              {/* Right Panel: Curated Material Palette & Milestones */}
+              <rect x="302" y="80" width="164" height="226" rx="12" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1.2" />
+              <text x="318" y="102" fontSize="9.5" fontWeight="700" fill="#64748B" letterSpacing="0.07em">
+                MATERIAL BOARD
+              </text>
+
+              {/* Swatch 1 */}
+              <rect x="318" y="114" width="132" height="32" rx="6" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1" />
+              <rect x="326" y="121" width="18" height="18" rx="4" fill="#785A40" />
+              <text x="352" y="129" fontSize="9.5" fontWeight="700" fill="#09090B">Walnut Veneer</text>
+              <text x="352" y="140" fontSize="8" fill="#64748B">Fluted Millwork</text>
+
+              {/* Swatch 2 */}
+              <rect x="318" y="154" width="132" height="32" rx="6" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1" />
+              <rect x="326" y="161" width="18" height="18" rx="4" fill="#E2E8F0" stroke="#CBD5E1" strokeWidth="0.8" />
+              <text x="352" y="169" fontSize="9.5" fontWeight="700" fill="#09090B">Italian Marble</text>
+              <text x="352" y="180" fontSize="8" fill="#64748B">Statuario Honed</text>
+
+              {/* Swatch 3 */}
+              <rect x="318" y="194" width="132" height="32" rx="6" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1" />
+              <rect x="326" y="201" width="18" height="18" rx="4" fill="#103492" />
+              <text x="352" y="209" fontSize="9.5" fontWeight="700" fill="#09090B">Architectural LED</text>
+              <text x="352" y="220" fontSize="8" fill="#64748B">3000K Cove Dimming</text>
+
+              {/* Turnkey Handover Status Pill */}
+              <rect x="318" y="238" width="132" height="52" rx="8" fill="#103492" fillOpacity="0.06" stroke="#103492" strokeOpacity="0.25" strokeWidth="1" />
+              <circle cx="336" cy="256" r="8" fill="#103492" />
+              <path d="M332 256 L335 259 L340 253" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none" className="b360-hicon-check" />
+              <text x="350" y="259" fontSize="9.5" fontWeight="700" fill="#103492">60-Day Handover</text>
+              <text x="328" y="278" fontSize="8.5" fontWeight="600" fill="#09090B">
+                10-Year Modular Warranty
+              </text>
+            </svg>
+          </div>
+
+          <div className="b360-srv-copy b360-srv-copy-accent">
+            <span className="b360-srv-num">04 · HOME INTERIORS</span>
+            <h2 className="b360-srv-heading">Interior Design Services</h2>
+            <p className="b360-srv-desc">
+              Turn your bare-shell flat, villa, or office into a warm, move-in
+              ready space. Our team handles room planning, 3D designs, material
+              choices, and full execution under one roof.
+            </p>
+            <ul className="b360-srv-list">
+              <li>Smart room layouts, false ceilings, and lighting plans</li>
+              <li>Custom modular kitchens, wardrobes, and woodwork</li>
+              <li>On-time turnkey work with clear pricing and warranty</li>
+            </ul>
+            <button
+              type="button"
+              className="b360-btn-primary"
+              style={{ width: 'fit-content' }}
+              onClick={() => onNavigate('/contact')}
+            >
+              <span>Book Interior Consultation</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICE 05: After Sales Assistance (White #FFFFFF) */}
       <section
         ref={setRowRef('after-sales')}
         data-service-id="after-sales"
         data-visible={!!visibleRows['after-sales']}
         className="b360-srv-row b360-srv-white"
       >
-        <div className="b360-srv-container b360-srv-reversed">
+        <div className="b360-srv-container">
+          <div className="b360-srv-copy b360-srv-copy-accent">
+            <span className="b360-srv-num">05 · AFTER YOU BUY</span>
+            <h2 className="b360-srv-heading">After Sales Assistance</h2>
+            <p className="b360-srv-desc">
+              Our help doesn&apos;t stop once you book your home. We stay with
+              you through builder milestones, property registration, pre-handover
+              quality checks, and renting or reselling later.
+            </p>
+            <ul className="b360-srv-list">
+              <li>Agreement review, stamp duty, and registration coordination</li>
+              <li>Room-by-room quality check before you take the keys</li>
+              <li>Help with finding tenants or reselling when you are ready</li>
+            </ul>
+            <button
+              type="button"
+              className="b360-btn-primary"
+              style={{ width: 'fit-content' }}
+              onClick={() => onNavigate('/contact')}
+            >
+              <span>Speak With a Consultant</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
+
           {/* Post-Purchase Ownership Lifecycle & Snag Inspection SVG */}
           <div className="b360-srv-visual">
             <svg
@@ -503,32 +678,54 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               </text>
             </svg>
           </div>
+        </div>
+      </section>
 
-          <div className="b360-srv-copy b360-srv-copy-accent">
-            <span className="b360-srv-num">04 · LIFECYCLE SUPPORT</span>
-            <h2 className="b360-srv-heading">After Sales Assistance</h2>
-            <p className="b360-srv-desc">
-              Our relationship doesn&apos;t end when you sign the booking form.
-              Bridl360 stays with you through construction milestones, property
-              registration, pre-handover snag inspections, and post-possession
-              leasing or resale.
-            </p>
-            <ul className="b360-srv-list">
-              <li>Sale agreement review, stamp duty &amp; registration coordination</li>
-              <li>Pre-possession quality &amp; carpet-area snag inspection</li>
-              <li>Dedicated tenant placement &amp; portfolio exit advisory</li>
-            </ul>
+      {/* Services FAQ Block */}
+      <section className="b360-faq-section" aria-labelledby="services-faq-heading">
+        <div className="b360-faq-inner">
+          <div className="b360-faq-head">
+            <div>
+              <span className="b360-pb-section-kicker">SERVICE QUESTIONS</span>
+              <h2 id="services-faq-heading" className="b360-section-heading">
+                Questions About Our Real Estate Services in Hyderabad
+              </h2>
+            </div>
             <button
               type="button"
               className="b360-btn-primary"
-              style={{ width: 'fit-content' }}
               onClick={() => onNavigate('/contact')}
             >
-              <span>Speak With a Consultant</span>
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <span>Book a Free Call</span>
             </button>
+          </div>
+
+          <div className="b360-faq-list">
+            {[
+              {
+                q: 'Do I pay extra for home loan or after-sales help?',
+                a: 'No. Our property advice, site visits, home loan comparisons, and registration support come with zero buyer brokerage.',
+              },
+              {
+                q: 'Can you help if I visit a project and don’t like it?',
+                a: 'Yes. If a project does not feel right, we quickly pick fresh options that match your budget and commute without pushing you.',
+              },
+              {
+                q: 'How do NRIs book a property in Hyderabad through Bridl360?',
+                a: 'We arrange live video tours, share RERA papers online, and help you complete Power of Attorney and bank paperwork remotely.',
+              },
+              {
+                q: 'Do I have to take your interior design service when I buy a flat?',
+                a: 'Not at all. Our interior design service is completely optional and available whenever you are ready to furnish your home.',
+              },
+            ].map((item) => (
+              <div key={item.q} className="b360-faq-item is-open">
+                <div className="b360-faq-q" style={{ cursor: 'default' }}>
+                  <span>{item.q}</span>
+                </div>
+                <p className="b360-faq-a">{item.a}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

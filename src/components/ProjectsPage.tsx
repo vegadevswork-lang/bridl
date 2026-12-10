@@ -33,22 +33,58 @@ const PROPERTY_TYPES: { label: string; value: 'all' | PropertyType }[] = [
   { label: 'Commercial', value: 'commercial' },
 ];
 
-const BHK_OPTIONS: ('Any BHK' | BhkOption)[] = [
-  'Any BHK',
-  '2 BHK',
-  '3 BHK',
-  '4 BHK',
-  '5+ BHK',
-  'Commercial',
-];
+const BHK_BY_TYPE: Record<'all' | PropertyType, ('Any BHK' | BhkOption)[]> = {
+  all: ['Any BHK', '2 BHK', '3 BHK', '4 BHK', '4+ BHK', 'Commercial'],
+  apartments: ['Any BHK', '2 BHK', '3 BHK', '4 BHK'],
+  villas: ['Any BHK', '3 BHK', '4 BHK', '4+ BHK'],
+  commercial: ['Any BHK', 'Commercial'],
+};
 
-const BUDGET_OPTIONS = [
-  { label: 'Any Budget', value: 'all' },
-  { label: 'Under ₹2 Cr', value: 'under-2' },
-  { label: '₹2 Cr – ₹4 Cr', value: '2-4' },
-  { label: '₹4 Cr – ₹7 Cr', value: '4-7' },
-  { label: '₹7 Cr+', value: '7-plus' },
-];
+interface BudgetOption {
+  label: string;
+  value: string;
+  minLakhs?: number;
+  maxLakhs?: number;
+}
+
+const BUDGET_BY_TYPE: Record<'all' | PropertyType, BudgetOption[]> = {
+  all: [
+    { label: 'Any Budget', value: 'all' },
+    { label: '₹1 Cr – ₹2 Cr', value: '100-200', minLakhs: 100, maxLakhs: 200 },
+    { label: '₹2 Cr – ₹4 Cr', value: '200-400', minLakhs: 200, maxLakhs: 400 },
+    { label: '₹4 Cr – ₹7 Cr', value: '400-700', minLakhs: 400, maxLakhs: 700 },
+    { label: '₹7+ Cr', value: '700-plus', minLakhs: 700 },
+  ],
+  apartments: [
+    { label: 'Any Budget', value: 'all' },
+    { label: '₹1 Cr – ₹1.5 Cr', value: '100-150', minLakhs: 100, maxLakhs: 150 },
+    { label: '₹1.5 Cr – ₹2 Cr', value: '150-200', minLakhs: 150, maxLakhs: 200 },
+    { label: '₹2 Cr – ₹2.5 Cr', value: '200-250', minLakhs: 200, maxLakhs: 250 },
+    { label: '₹2.5 Cr – ₹3 Cr', value: '250-300', minLakhs: 250, maxLakhs: 300 },
+    { label: '₹3 Cr – ₹3.5 Cr', value: '300-350', minLakhs: 300, maxLakhs: 350 },
+    { label: '₹3.5 Cr – ₹4 Cr', value: '350-400', minLakhs: 350, maxLakhs: 400 },
+    { label: '₹4+ Cr', value: '400-plus', minLakhs: 400 },
+  ],
+  villas: [
+    { label: 'Any Budget', value: 'all' },
+    { label: '₹1.5 Cr – ₹2 Cr', value: '150-200', minLakhs: 150, maxLakhs: 200 },
+    { label: '₹2 Cr – ₹3 Cr', value: '200-300', minLakhs: 200, maxLakhs: 300 },
+    { label: '₹3 Cr – ₹4 Cr', value: '300-400', minLakhs: 300, maxLakhs: 400 },
+    { label: '₹4 Cr – ₹5 Cr', value: '400-500', minLakhs: 400, maxLakhs: 500 },
+    { label: '₹5 Cr – ₹6 Cr', value: '500-600', minLakhs: 500, maxLakhs: 600 },
+    { label: '₹6 Cr – ₹7 Cr', value: '600-700', minLakhs: 600, maxLakhs: 700 },
+    { label: '₹7 Cr – ₹8 Cr', value: '700-800', minLakhs: 700, maxLakhs: 800 },
+    { label: '₹8 Cr – ₹9 Cr', value: '800-900', minLakhs: 800, maxLakhs: 900 },
+    { label: '₹9+ Cr', value: '900-plus', minLakhs: 900 },
+  ],
+  commercial: [
+    { label: 'Any Budget', value: 'all' },
+    { label: '₹1 Cr – ₹2 Cr', value: '100-200', minLakhs: 100, maxLakhs: 200 },
+    { label: '₹2 Cr – ₹3 Cr', value: '200-300', minLakhs: 200, maxLakhs: 300 },
+    { label: '₹3 Cr – ₹4 Cr', value: '300-400', minLakhs: 300, maxLakhs: 400 },
+    { label: '₹4+ Cr', value: '400-plus', minLakhs: 400 },
+  ],
+};
 
 const STATUS_OPTIONS: ('All Status' | ProjectStatus)[] = [
   'All Status',
@@ -92,17 +128,42 @@ export function ProjectsPage({ search = '', onNavigate }: ProjectsPageProps) {
     }
   }, [search]);
 
+  const budgetOptions = BUDGET_BY_TYPE[propertyType];
+  const bhkOptions = BHK_BY_TYPE[propertyType];
+
+  // Reset budget and bhk if current selection isn't valid for the newly chosen propertyType
+  useEffect(() => {
+    if (!budgetOptions.some((opt) => opt.value === budget)) {
+      setBudget('all');
+    }
+    if (!bhkOptions.includes(bhk)) {
+      setBhk('Any BHK');
+    }
+  }, [propertyType, budgetOptions, budget, bhkOptions, bhk]);
+
   const filteredProjects = useMemo(() => {
+    const selectedBudget = budgetOptions.find((opt) => opt.value === budget);
+
     return PROJECTS_DATA.filter((item) => {
       if (locality !== 'All Localities' && item.locality !== locality) return false;
       if (propertyType !== 'all' && item.propertyType !== propertyType) return false;
       if (bhk !== 'Any BHK' && !item.bhkOptions.includes(bhk)) return false;
       if (status !== 'All Status' && item.status !== status) return false;
 
-      if (budget === 'under-2' && item.priceLakhs >= 200) return false;
-      if (budget === '2-4' && (item.priceLakhs < 200 || item.priceLakhs > 400)) return false;
-      if (budget === '4-7' && (item.priceLakhs <= 400 || item.priceLakhs > 700)) return false;
-      if (budget === '7-plus' && item.priceLakhs <= 700) return false;
+      if (selectedBudget && selectedBudget.value !== 'all') {
+        if (
+          selectedBudget.minLakhs !== undefined &&
+          item.priceLakhs < selectedBudget.minLakhs
+        ) {
+          return false;
+        }
+        if (
+          selectedBudget.maxLakhs !== undefined &&
+          item.priceLakhs > selectedBudget.maxLakhs
+        ) {
+          return false;
+        }
+      }
 
       if (searchQuery.trim() !== '') {
         const q = searchQuery.toLowerCase();
@@ -115,7 +176,7 @@ export function ProjectsPage({ search = '', onNavigate }: ProjectsPageProps) {
 
       return true;
     });
-  }, [locality, propertyType, bhk, budget, status, searchQuery]);
+  }, [locality, propertyType, bhk, budget, budgetOptions, status, searchQuery]);
 
   const hasActiveFilters =
     locality !== 'All Localities' ||
@@ -159,7 +220,7 @@ export function ProjectsPage({ search = '', onNavigate }: ProjectsPageProps) {
           </div>
 
           <h1 className="b360-projects-page-title">
-            Curated Developments in Hyderabad
+            Buy Flats, Villas &amp; Offices in Hyderabad
           </h1>
 
           {/* 5-Parameter Filter Bar (Where | Type | BHK | Budget | Status + Search) */}
@@ -204,7 +265,7 @@ export function ProjectsPage({ search = '', onNavigate }: ProjectsPageProps) {
                   onChange={(e) => setBhk(e.target.value as 'Any BHK' | BhkOption)}
                   className="b360-filter-select"
                 >
-                  {BHK_OPTIONS.map((opt) => (
+                  {bhkOptions.map((opt) => (
                     <option key={opt} value={opt}>
                       {opt}
                     </option>
@@ -219,7 +280,7 @@ export function ProjectsPage({ search = '', onNavigate }: ProjectsPageProps) {
                   onChange={(e) => setBudget(e.target.value)}
                   className="b360-filter-select"
                 >
-                  {BUDGET_OPTIONS.map((b) => (
+                  {budgetOptions.map((b) => (
                     <option key={b.value} value={b.value}>
                       {b.label}
                     </option>

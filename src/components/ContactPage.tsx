@@ -109,11 +109,12 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
           </div>
 
           <h1 className="b360-contact-title">
-            Speak With a Bridl360 Property Consultant
+            Contact Bridl360 Hyderabad for Honest Property Advice
           </h1>
           <p className="b360-contact-sub">
-            Tell us what you are looking for in Hyderabad, or reach our advisory
-            desk directly via phone, WhatsApp, or email.
+            Tell us what home or office you want to buy in Hyderabad. Call us,
+            send a WhatsApp message, or book a free site visit with zero buyer
+            brokerage.
           </p>
 
           {/* Direct Channels Row */}
@@ -485,12 +486,13 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             <div className="b360-contact-map-card">
               <div className="b360-contact-map-head">
                 <div>
-                  <span className="b360-about-kicker">HYDERABAD OFFICE</span>
+                  <span className="b360-about-kicker">HYDERABAD OFFICE · 9:30 AM – 6:00 PM</span>
                   <h2 className="b360-contact-card-title" style={{ marginTop: '4px' }}>
-                    303, JNTU Road, KPHB Colony
+                    Bridl360, 303, JNTU Rd, beside Nexus Mall
                   </h2>
                   <p className="b360-contact-card-sub" style={{ marginBottom: 0 }}>
-                    Beside Nexus Mall, Hyderabad, Telangana
+                    Kukatpally Housing Board Colony, K P H B Phase 6, Kukatpally,
+                    Hyderabad, Telangana 500085
                   </p>
                 </div>
 

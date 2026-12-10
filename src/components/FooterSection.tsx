@@ -9,14 +9,14 @@ export function FooterSection() {
         <div className="b360-footer-cta-bar">
           <div>
             <h2 className="b360-footer-cta-title">
-              Ready for direct developer access?
+              Ready to visit homes in Hyderabad?
             </h2>
             <p className="b360-footer-cta-sub">
-              Schedule a private portfolio walkthrough with zero buyer brokerage.
+              Talk to our team for honest advice and free site visits with zero buyer brokerage.
             </p>
           </div>
-          <a href="#top" className="b360-footer-cta-btn">
-            <span>Book Consultation</span>
+          <a href="/contact" className="b360-footer-cta-btn">
+            <span>Book Free Site Visit</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path
                 d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
@@ -31,7 +31,7 @@ export function FooterSection() {
 
         <div className="b360-footer-grid">
           <div className="b360-footer-brand-col">
-            <a href="#top" className="b360-footer-brand" aria-label="Bridl360 Home">
+            <a href="/" className="b360-footer-brand" aria-label="Bridl360 Home">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" stroke="#FFFFFF" strokeWidth="1.75" />
                 <circle cx="12" cy="12" r="4.5" stroke="#93C5FD" strokeWidth="1.75" />
@@ -45,36 +45,37 @@ export function FooterSection() {
               <span>Bridl360</span>
             </a>
             <p className="b360-footer-desc">
-              Your trusted real estate consultant helping Hyderabad buyers and
-              investors choose and buy the right apartments, villas, and
-              Grade-A commercial spaces directly.
+              Bridl360 is a RERA-registered property consultant in Hyderabad. We
+              help you compare, visit, and buy the right flat, villa, or office
+              with zero confusion.
             </p>
           </div>
 
           <div className="b360-footer-col">
-            <h3 className="b360-footer-col-title">Developments</h3>
+            <h3 className="b360-footer-col-title">Properties</h3>
             <ul className="b360-footer-links">
-              <li><a href="#lifestyle">New Projects</a></li>
-              <li><a href="#lifestyle">Residential Apartments</a></li>
-              <li><a href="#lifestyle">Luxury Villas</a></li>
-              <li><a href="#lifestyle">Commercial Spaces</a></li>
+              <li><a href="/projects?status=New%20Launch">New Projects</a></li>
+              <li><a href="/projects?type=apartments">Flats &amp; Apartments</a></li>
+              <li><a href="/projects?type=villas">Luxury Villas</a></li>
+              <li><a href="/projects?type=commercial">Commercial Spaces</a></li>
             </ul>
           </div>
 
           <div className="b360-footer-col">
-            <h3 className="b360-footer-col-title">Corridors</h3>
+            <h3 className="b360-footer-col-title">Tools &amp; Guides</h3>
             <ul className="b360-footer-links">
-              <li><a href="#localities">Gachibowli</a></li>
-              <li><a href="#localities">Jubilee Hills</a></li>
-              <li><a href="#localities">Kokapet</a></li>
-              <li><a href="#localities">Financial District</a></li>
+              <li><a href="/services">Our Services</a></li>
+              <li><a href="/emi-calculator">EMI Calculator</a></li>
+              <li><a href="/playbook">Buyer Playbook</a></li>
+              <li><a href="/about">About Bridl360</a></li>
             </ul>
           </div>
 
           <div className="b360-footer-col">
-            <h3 className="b360-footer-col-title">Advisory Desk</h3>
+            <h3 className="b360-footer-col-title">Hyderabad Office</h3>
             <ul className="b360-footer-links">
-              <li><span>KPHB Colony, Hyderabad</span></li>
+              <li><span>303, JNTU Rd, beside Nexus Mall, KPHB Phase 6, Kukatpally, Hyderabad 500085</span></li>
+              <li><span>Mon–Sun: 9:30 AM – 6:00 PM</span></li>
               <li><a href="mailto:connect@bridl360.in">connect@bridl360.in</a></li>
               <li><a href="tel:+919966696961">+91 99666 96961</a></li>
             </ul>
@@ -82,8 +83,8 @@ export function FooterSection() {
         </div>
 
         <div className="b360-footer-bottom">
-          <span>© 2026 Bridl360 Advisory. All rights reserved.</span>
-          <span>RERA Registered Real Estate Consultants · Zero Buyer Brokerage</span>
+          <span>© 2026 Bridl360. All rights reserved.</span>
+          <span>RERA Registered ([TS-RERA Registration Number]) · Zero Buyer Brokerage</span>
         </div>
       </div>
     </footer>

@@ -1,6 +1,6 @@
 export type PropertyType = 'apartments' | 'villas' | 'commercial';
 export type ProjectStatus = 'New Launch' | 'Under Construction' | 'Ready to Move';
-export type BhkOption = '2 BHK' | '3 BHK' | '4 BHK' | '5+ BHK' | 'Commercial';
+export type BhkOption = '2 BHK' | '3 BHK' | '4 BHK' | '4+ BHK' | 'Commercial';
 
 export interface ProjectItem {
   id: string;
@@ -57,8 +57,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     locality: 'Tellapur',
     city: 'Hyderabad',
     propertyType: 'villas',
-    bhkOptions: ['4 BHK', '5+ BHK'],
-    specs: '4 & 5 BHK · 3,600 - 4,850 SQ. FT.',
+    bhkOptions: ['4 BHK', '4+ BHK'],
+    specs: '4 & 4+ BHK · 3,600 - 4,850 SQ. FT.',
     priceLakhs: 490,
     priceLabel: '₹4.90 Cr Onwards',
     status: 'Under Construction',
@@ -111,8 +111,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     locality: 'Jubilee Hills',
     city: 'Hyderabad',
     propertyType: 'apartments',
-    bhkOptions: ['4 BHK', '5+ BHK'],
-    specs: '4 & 5 BHK Sky Homes · 3,400 - 5,100 SQ. FT.',
+    bhkOptions: ['4 BHK'],
+    specs: '4 BHK Sky Homes · 3,400 - 5,100 SQ. FT.',
     priceLakhs: 740,
     priceLabel: '₹7.40 Cr Onwards',
     status: 'New Launch',
@@ -165,8 +165,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     locality: 'Banjara Hills',
     city: 'Hyderabad',
     propertyType: 'villas',
-    bhkOptions: ['5+ BHK'],
-    specs: '5 BHK Private Villas · 5,200 - 6,800 SQ. FT.',
+    bhkOptions: ['4+ BHK'],
+    specs: '4+ BHK Private Villas · 5,200 - 6,800 SQ. FT.',
     priceLakhs: 980,
     priceLabel: '₹9.80 Cr Onwards',
     status: 'Ready to Move',
@@ -246,8 +246,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     locality: 'Narsingi',
     city: 'Hyderabad',
     propertyType: 'villas',
-    bhkOptions: ['4 BHK', '5+ BHK'],
-    specs: '4 & 5 BHK · 3,900 - 5,400 SQ. FT.',
+    bhkOptions: ['4 BHK', '4+ BHK'],
+    specs: '4 & 4+ BHK · 3,900 - 5,400 SQ. FT.',
     priceLakhs: 560,
     priceLabel: '₹5.60 Cr Onwards',
     status: 'New Launch',

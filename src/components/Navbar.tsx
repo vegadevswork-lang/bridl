@@ -4,7 +4,7 @@ interface NavbarProps {
   currentPath?: string;
   onNavigate?: (path: string) => void;
 }
-//empty
+//emptyyyy
 
 const NAV_LINKS = [
   { label: 'Projects', href: '/projects', isRoute: true },

@@ -71,7 +71,7 @@ export function App() {
       const project = getProjectById(slug);
       if (project) {
         title = `${project.name} in ${project.locality} | Bridl360`.slice(0, 60);
-        description = `Explore ${project.name} in ${project.locality}, Hyderabad. Check ${project.specs}, pricing from ${project.price}, and book a free site visit with zero brokerage.`.slice(0, 155);
+        description = `Explore ${project.name} in ${project.locality}, Hyderabad. Check ${project.specs}, pricing from ${project.priceLabel}, and book a free site visit with zero brokerage.`.slice(0, 155);
       } else {
         title = 'Property Details in Hyderabad | Bridl360';
       }

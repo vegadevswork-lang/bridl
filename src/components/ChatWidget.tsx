@@ -44,6 +44,8 @@ export function ChatWidget({ currentPath, onNavigate }: ChatWidgetProps) {
   const [cbPhone, setCbPhone] = useState('');
   const [cbConsent, setCbConsent] = useState(true);
   const [honeypot, setHoneypot] = useState('');
+  const [cbSubmitting, setCbSubmitting] = useState(false);
+  const [cbError, setCbError] = useState('');
   const [cbSubmitted, setCbSubmitted] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
@@ -151,7 +153,7 @@ export function ChatWidget({ currentPath, onNavigate }: ChatWidgetProps) {
       } for you:`,
       projects: matches,
       replies: [
-        { label: 'Book Site Visit', action: 'callback' },
+        { label: 'Enquire', action: 'callback' },
         { label: 'Search Again', action: 'intent:find' },
       ],
       whatsappUrl: buildWhatsAppLink(summaryText),
@@ -326,6 +328,8 @@ export function ChatWidget({ currentPath, onNavigate }: ChatWidgetProps) {
     }
 
     if (q.includes('call') || q.includes('contact') || q.includes('phone') || q.includes('price') || q.includes('visit')) {
+      setCbSubmitted(false);
+      setCbError('');
       pushMessages(userMsg, {
         id: `bot-${Date.now()}`,
         sender: 'bot',
@@ -370,8 +374,10 @@ export function ChatWidget({ currentPath, onNavigate }: ChatWidgetProps) {
     showMatches(detectedType, detectedLoc, maxLakhs, bhkKey);
   };
 
-  const handleCallbackSubmit = (e: React.FormEvent) => {
+  const handleCallbackSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setCbSubmitting(true);
+    setCbError('');
 
     const lastUserMsg = [...messages]
       .reverse()
@@ -385,7 +391,7 @@ export function ChatWidget({ currentPath, onNavigate }: ChatWidgetProps) {
           ? `${selectedType} in ${selectedLocality}`
           : undefined);
 
-    void sendChatCallback({
+    const res = await sendChatCallback({
       name: cbName.trim(),
       phone: cbPhone.trim(),
       lastQuestion: contextSummary,
@@ -393,6 +399,11 @@ export function ChatWidget({ currentPath, onNavigate }: ChatWidgetProps) {
       company_website: honeypot,
     });
 
+    setCbSubmitting(false);
+    if (!res.ok) {
+      setCbError(res.error || 'Could not submit request. Please try again.');
+      return;
+    }
     setCbSubmitted(true);
   };
 
@@ -552,8 +563,17 @@ export function ChatWidget({ currentPath, onNavigate }: ChatWidgetProps) {
                             WhatsApp, or email.
                           </span>
                         </label>
-                        <button type="submit" className="b360-chat-cb-submit">
-                          Request Callback
+                        {cbError && (
+                          <div style={{ fontSize: '11px', color: '#dc2626', fontWeight: 600 }}>
+                            {cbError}
+                          </div>
+                        )}
+                        <button
+                          type="submit"
+                          disabled={cbSubmitting}
+                          className="b360-chat-cb-submit"
+                        >
+                          {cbSubmitting ? 'Sending...' : 'Request Callback'}
                         </button>
                       </form>
                     )}

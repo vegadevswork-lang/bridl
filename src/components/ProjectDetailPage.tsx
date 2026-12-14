@@ -6,6 +6,7 @@ import {
 } from '../data/projects';
 import { Navbar } from './Navbar';
 import { FooterSection } from './FooterSection';
+import { sendProjectEnquiry } from '../lib/bridl360-crm';
 
 const TYPE_HEADINGS: Record<PropertyType, string> = {
   apartments: 'Similar Residential Apartments',
@@ -28,6 +29,8 @@ export function ProjectDetailPage({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   if (!project) {
@@ -53,22 +56,14 @@ export function ProjectDetailPage({
   const handleEnquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Structured payload ready for future CRM / webhook integration
-    const enquiryPayload = {
-      projectId: project.id,
-      projectName: project.name,
-      locality: project.locality,
-      builder: project.builder,
-      priceLabel: project.priceLabel,
-      reraId: project.reraId,
+    void sendProjectEnquiry({
       name: name.trim(),
       email: email.trim(),
       phone: phone.trim(),
-      submittedAt: new Date().toISOString(),
-    };
-
-    // TODO: Send enquiryPayload to CRM backend endpoint when implemented
-    void enquiryPayload;
+      project,
+      consent,
+      company_website: honeypot,
+    });
 
     setIsSubmitted(true);
   };
@@ -254,6 +249,30 @@ export function ProjectDetailPage({
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98765 43210"
                       />
+                    </label>
+
+                    <input
+                      type="text"
+                      name="company_website"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      style={{ display: 'none' }}
+                      aria-hidden="true"
+                    />
+
+                    <label className="b360-consent-row">
+                      <input
+                        type="checkbox"
+                        checked={consent}
+                        onChange={(e) => setConsent(e.target.checked)}
+                        required
+                      />
+                      <span>
+                        I authorize Bridl360 consultants to contact me via phone,
+                        WhatsApp, or email.
+                      </span>
                     </label>
 
                     <button type="submit" className="b360-btn-primary b360-enquiry-trigger">

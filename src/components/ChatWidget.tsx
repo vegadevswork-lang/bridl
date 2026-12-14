@@ -5,6 +5,7 @@ import {
   type ProjectItem,
   type PropertyType,
 } from '../data/projects';
+import { sendChatCallback } from '../lib/bridl360-crm';
 
 interface ChatWidgetProps {
   currentPath: string;
@@ -41,6 +42,8 @@ export function ChatWidget({ currentPath, onNavigate }: ChatWidgetProps) {
   // Inline Quick Callback state
   const [cbName, setCbName] = useState('');
   const [cbPhone, setCbPhone] = useState('');
+  const [cbConsent, setCbConsent] = useState(true);
+  const [honeypot, setHoneypot] = useState('');
   const [cbSubmitted, setCbSubmitted] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
@@ -370,18 +373,25 @@ export function ChatWidget({ currentPath, onNavigate }: ChatWidgetProps) {
   const handleCallbackSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const chatbotLeadPayload = {
-      source: 'bridl360-chatbot',
+    const lastUserMsg = [...messages]
+      .reverse()
+      .find((m) => m.sender === 'user')?.text;
+
+    const contextSummary =
+      lastUserMsg ||
+      (activeProject
+        ? `Interested in ${activeProject.name} (${activeProject.locality})`
+        : selectedLocality !== 'All' || selectedType !== 'all'
+          ? `${selectedType} in ${selectedLocality}`
+          : undefined);
+
+    void sendChatCallback({
       name: cbName.trim(),
       phone: cbPhone.trim(),
-      activeProjectId: activeProject?.id ?? null,
-      selectedType,
-      selectedLocality,
-      submittedAt: new Date().toISOString(),
-    };
-
-    // TODO: Send chatbotLeadPayload to CRM backend endpoint when implemented
-    void chatbotLeadPayload;
+      lastQuestion: contextSummary,
+      consent: cbConsent,
+      company_website: honeypot,
+    });
 
     setCbSubmitted(true);
   };
@@ -509,6 +519,39 @@ export function ChatWidget({ currentPath, onNavigate }: ChatWidgetProps) {
                           onChange={(e) => setCbPhone(e.target.value)}
                           placeholder="Phone Number (+91...)"
                         />
+                        <input
+                          type="text"
+                          name="company_website"
+                          value={honeypot}
+                          onChange={(e) => setHoneypot(e.target.value)}
+                          tabIndex={-1}
+                          autoComplete="off"
+                          style={{ display: 'none' }}
+                          aria-hidden="true"
+                        />
+                        <label
+                          style={{
+                            display: 'flex',
+                            alignItems: 'flex-start',
+                            gap: '6px',
+                            fontSize: '11px',
+                            color: '#475569',
+                            lineHeight: 1.35,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={cbConsent}
+                            onChange={(e) => setCbConsent(e.target.checked)}
+                            required
+                            style={{ width: 'auto', marginTop: '2px' }}
+                          />
+                          <span>
+                            I authorize Bridl360 consultants to contact me via phone,
+                            WhatsApp, or email.
+                          </span>
+                        </label>
                         <button type="submit" className="b360-chat-cb-submit">
                           Request Callback
                         </button>

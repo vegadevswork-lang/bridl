@@ -1,0 +1,141 @@
+const CRM_URL = (import.meta.env.VITE_CRM_URL || '').replace(/\/$/, '');
+const SITE_KEY = import.meta.env.VITE_CRM_SITE_KEY || '';
+
+function utmFromUrl(): Record<string, string> | undefined {
+  const p = new URLSearchParams(window.location.search);
+  const utm: Record<string, string> = {};
+  for (const k of [
+    'utm_source',
+    'utm_medium',
+    'utm_campaign',
+    'utm_term',
+    'utm_content',
+    'gclid',
+    'fbclid',
+  ]) {
+    const v = p.get(k);
+    if (v) utm[k] = v.slice(0, 200);
+  }
+  if (Object.keys(utm).length > 0) {
+    sessionStorage.setItem('b360_utm', JSON.stringify(utm));
+  }
+  try {
+    const saved = sessionStorage.getItem('b360_utm');
+    return saved ? (JSON.parse(saved) as Record<string, string>) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export interface CrmResult {
+  ok: boolean;
+  error?: string;
+}
+
+export async function sendLeadToCRM(
+  fields: Record<string, unknown>,
+): Promise<CrmResult> {
+  if (!CRM_URL || !SITE_KEY) {
+    return {
+      ok: false,
+      error: 'CRM is not configured (VITE_CRM_URL / VITE_CRM_SITE_KEY).',
+    };
+  }
+
+  const body = {
+    page: window.location.pathname,
+    utm: utmFromUrl(),
+    ...fields,
+  };
+
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(`${CRM_URL}/api/leads`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Site-Key': SITE_KEY,
+        },
+        body: JSON.stringify(body),
+        keepalive: true,
+      });
+
+      if (res.ok) return { ok: true };
+
+      if (res.status < 500 && res.status !== 429) {
+        const j = (await res.json().catch(() => ({}))) as { error?: string };
+        return { ok: false, error: j.error || `CRM returned ${res.status}` };
+      }
+    } catch (e) {
+      if (attempt === 2) return { ok: false, error: String(e) };
+    }
+    await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
+  }
+
+  return { ok: false, error: 'CRM did not answer' };
+}
+
+export function sendConsultation(params: {
+  name: string;
+  email: string;
+  countryCode: string;
+  mobile: string;
+  location: string;
+  budgetId: string;
+  bhk: string;
+  propertyType: string;
+  consent: boolean;
+  company_website?: string;
+}) {
+  return sendLeadToCRM({
+    formType: 'consultation',
+    name: params.name,
+    email: params.email,
+    countryCode: params.countryCode,
+    phone: params.mobile,
+    location: params.location,
+    budgetRange: params.budgetId || undefined,
+    bhk: params.bhk,
+    propertyType: params.propertyType,
+    consent: params.consent === true,
+    company_website: params.company_website || undefined,
+  });
+}
+
+export function sendProjectEnquiry(params: {
+  name: string;
+  email: string;
+  phone: string;
+  project: { id: string; name: string; locality: string };
+  consent: boolean;
+  company_website?: string;
+}) {
+  return sendLeadToCRM({
+    formType: 'project_enquiry',
+    name: params.name,
+    email: params.email,
+    phone: params.phone,
+    projectId: params.project.id,
+    projectName: params.project.name,
+    location: params.project.locality,
+    consent: params.consent === true,
+    company_website: params.company_website || undefined,
+  });
+}
+
+export function sendChatCallback(params: {
+  name: string;
+  phone: string;
+  lastQuestion?: string;
+  consent: boolean;
+  company_website?: string;
+}) {
+  return sendLeadToCRM({
+    formType: 'callback',
+    name: params.name,
+    phone: params.phone,
+    message: params.lastQuestion || undefined,
+    consent: params.consent === true,
+    company_website: params.company_website || undefined,
+  });
+}

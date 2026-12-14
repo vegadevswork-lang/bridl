@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Navbar } from './Navbar';
 import { FooterSection } from './FooterSection';
+import { sendConsultation } from '../lib/bridl360-crm';
 
 interface ContactPageProps {
   onNavigate: (path: string) => void;
@@ -52,6 +53,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
   const [bhk, setBhk] = useState('3 BHK');
   const [propertyType, setPropertyType] = useState('Apartments');
   const [consent, setConsent] = useState(true);
+  const [honeypot, setHoneypot] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleStep1Submit = (e: React.FormEvent) => {
@@ -66,23 +68,18 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
   const handleFinalSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const selectedBudget =
-      BUDGET_RANGES.find((b) => b.id === budgetId)?.label ?? budgetId;
-
-    const contactPayload = {
+    void sendConsultation({
       name: name.trim(),
       email: email.trim(),
-      phone: `${countryCode} ${phone.trim()}`,
+      countryCode,
+      mobile: phone.trim(),
       location: resolvedLocation,
-      budget: selectedBudget,
+      budgetId,
       bhk: propertyType === 'Commercial Spaces' ? 'Commercial' : bhk,
       propertyType,
       consent,
-      submittedAt: new Date().toISOString(),
-    };
-
-    // TODO: Send contactPayload to CRM / backend webhook when implemented
-    void contactPayload;
+      company_website: honeypot,
+    });
 
     setIsSubmitted(true);
   };
@@ -443,6 +440,17 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       ))}
                     </div>
                   </div>
+
+                  <input
+                    type="text"
+                    name="company_website"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    style={{ display: 'none' }}
+                    aria-hidden="true"
+                  />
 
                   <label className="b360-consent-row">
                     <input

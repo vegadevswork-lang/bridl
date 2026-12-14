@@ -15,15 +15,9 @@ interface ProjectsPageProps {
 
 const LOCALITIES = [
   'All Localities',
-  'Gachibowli',
   'Kokapet',
-  'Jubilee Hills',
-  'Financial District',
-  'Tellapur',
   'Kondapur',
-  'Banjara Hills',
-  'Madhapur',
-  'Narsingi',
+  'Tellapur',
 ];
 
 const PROPERTY_TYPES: { label: string; value: 'all' | PropertyType }[] = [

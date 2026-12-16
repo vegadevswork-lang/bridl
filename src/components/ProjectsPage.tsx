@@ -17,6 +17,7 @@ const LOCALITIES = [
   'All Localities',
   'Kokapet',
   'Kondapur',
+  'Kukatpally',
   'Tellapur',
 ];
 

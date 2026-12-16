@@ -130,6 +130,32 @@ export const PROJECTS_DATA: ProjectItem[] = [
     image: '/assets/projects/silpas-rv-vibhuman.jpg',
     imageAlt: "Silpa's RV Vibhuman residential apartments in Kondapur, Hyderabad",
   },
+  {
+    id: 'candeur-arbora',
+    name: 'Candeur Arbora',
+    locality: 'Kukatpally',
+    city: 'Hyderabad',
+    propertyType: 'apartments',
+    bhkOptions: ['3 BHK'],
+    specs: '3 BHK · 1,565 - 2,205 SQ. FT.',
+    priceLakhs: 0,
+    priceLabel: 'Price on Request',
+    status: 'New Launch',
+    builder: 'Candeur Developers',
+    reraId: 'On Request',
+    possession: 'On Request',
+    landArea: '20 Acres · 13 Towers (Up to 25 Floors)',
+    overview:
+      'Spread across 20 acres on Green Hills Road in Kukatpally (opposite Rainbow Vistas), Candeur Arbora features 13 high-rise towers rising up to 25 floors with 75% open space and a 4.3-acre forest-themed central park. Offering spacious 3 BHK residences with large balconies and separated utility areas, it is anchored by a 136,000 sq. ft. multi-level clubhouse.',
+    highlights: [
+      '3 BHK residences (1,565–2,205 sq. ft.) with large balconies & utility areas',
+      '136,000 sq. ft. multi-level clubhouse with indoor temperature-controlled & outdoor pools',
+      '4.3-acre forest-themed central park, pickleball, padel, boxing ring & VRV golf',
+      '2 km from 3 Metro stations; 2.6 km from malls & 3 km from hospitals in Kukatpally',
+    ],
+    image: '/assets/projects/candeur-arbora.jpg',
+    imageAlt: 'Candeur Arbora clubhouse and residential towers in Kukatpally, Hyderabad',
+  },
 ];
 
 export function getProjectById(id: string): ProjectItem | undefined {

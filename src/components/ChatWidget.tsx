@@ -353,6 +353,7 @@ export function ChatWidget({ currentPath, onNavigate }: ChatWidgetProps) {
       'Jubilee Hills',
       'Tellapur',
       'Kondapur',
+      'Kukatpally',
       'Banjara Hills',
       'Madhapur',
       'Narsingi',

@@ -18,6 +18,9 @@ const LOCALITIES = [
   'Kokapet',
   'Kondapur',
   'Kukatpally',
+  'Narsingi',
+  'Puppalaguda',
+  'Shankarpally',
   'Tellapur',
 ];
 

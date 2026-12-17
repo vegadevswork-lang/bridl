@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   PROJECTS_DATA,
+  getProjectSrcSet,
   type BhkOption,
   type ProjectStatus,
   type PropertyType,
@@ -104,6 +105,13 @@ export function ProjectsPage({ search = '', onNavigate }: ProjectsPageProps) {
     const params = new URLSearchParams(search);
     const typeParam = params.get('type');
     const statusParam = params.get('status');
+    const localityParam = params.get('locality');
+
+    if (localityParam && LOCALITIES.includes(localityParam)) {
+      setLocality(localityParam);
+    } else if (!localityParam) {
+      setLocality('All Localities');
+    }
 
     if (
       typeParam === 'apartments' ||
@@ -363,6 +371,8 @@ export function ProjectsPage({ search = '', onNavigate }: ProjectsPageProps) {
                 <div className="b360-project-media">
                   <img
                     src={project.image}
+                    srcSet={getProjectSrcSet(project.image)}
+                    sizes="(max-width: 640px) 460px, 420px"
                     alt={project.imageAlt}
                     loading="lazy"
                   />
@@ -414,7 +424,7 @@ export function ProjectsPage({ search = '', onNavigate }: ProjectsPageProps) {
                         onNavigate(`/projects/${project.id}`);
                       }}
                     >
-                      <span>View Now</span>
+                      <span>View {project.name}</span>
                       <svg
                         width="14"
                         height="14"

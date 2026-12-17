@@ -23,8 +23,7 @@ const DEVELOPMENTS: DevelopmentCard[] = [
     subtitle: 'High-rise sanctuaries and sky-deck penthouses from Tier-1 developers.',
     specs: '3 & 4 BHK · Private Decks',
     access: 'Direct Developer Pricing',
-    image:
-      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=960&q=85',
+    image: '/assets/projects/brigade-barcelona-sm.webp',
     imageAlt: 'Modern architectural residential apartment tower exterior',
   },
   {
@@ -36,8 +35,7 @@ const DEVELOPMENTS: DevelopmentCard[] = [
     subtitle: 'Low-density gated villa enclaves crafted for privacy and light.',
     specs: '4 & 5 BHK · Landscaped Plots',
     access: 'Priority Inventory Access',
-    image:
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=960&q=85',
+    image: '/assets/projects/the-roots-by-ramky-sm.webp',
     imageAlt: 'Minimalist contemporary luxury villa with courtyard',
   },
   {
@@ -49,8 +47,7 @@ const DEVELOPMENTS: DevelopmentCard[] = [
     subtitle: 'Institutional office floors and high-street retail in growth corridors.',
     specs: 'Pre-Leased & Bare-Shell',
     access: 'Yield & Mandate Advisory',
-    image:
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=960&q=85',
+    image: '/assets/projects/godrej-epoque-neopolis-sm.webp',
     imageAlt: 'Modern glass commercial office building facade',
   },
 ];

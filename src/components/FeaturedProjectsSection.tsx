@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { PROJECTS_DATA } from '../data/projects';
+import { PROJECTS_DATA, getProjectSrcSet } from '../data/projects';
 
 interface FeaturedProjectsSectionProps {
   onNavigate?: (path: string) => void;
@@ -143,7 +143,13 @@ export function FeaturedProjectsSection({
             style={{ animationDelay: `${idx * 0.08}s` }}
           >
             <div className="b360-project-media">
-              <img src={project.image} alt={project.imageAlt} loading="lazy" />
+              <img
+                src={project.image}
+                srcSet={getProjectSrcSet(project.image)}
+                sizes="(max-width: 640px) 460px, 420px"
+                alt={project.imageAlt}
+                loading="lazy"
+              />
               <div className="b360-project-badges">
                 <span className="b360-project-status">{project.status}</span>
                 <span className="b360-project-builder">{project.builder}</span>
@@ -184,7 +190,7 @@ export function FeaturedProjectsSection({
                     }
                   }}
                 >
-                  <span>View Now</span>
+                  <span>View {project.name}</span>
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path
                       d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"

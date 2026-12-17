@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   PROJECTS_DATA,
   getProjectById,
+  getProjectSrcSet,
   type PropertyType,
 } from '../data/projects';
 import { Navbar } from './Navbar';
@@ -107,7 +108,13 @@ export function ProjectDetailPage({
             {/* Left Column: Property Visuals & Specs */}
             <div className="b360-detail-main">
               <div className="b360-detail-media">
-                <img src={project.image} alt={project.imageAlt} />
+                <img
+                  src={project.image}
+                  srcSet={getProjectSrcSet(project.image)}
+                  sizes="(max-width: 768px) 100vw, 760px"
+                  alt={project.imageAlt}
+                  fetchPriority="high"
+                />
                 <div className="b360-project-badges">
                   <span className="b360-project-status">{project.status}</span>
                   <span className="b360-project-builder">{project.builder}</span>
@@ -381,7 +388,7 @@ export function ProjectDetailPage({
                             onNavigate(`/projects/${item.id}`);
                           }}
                         >
-                          <span>View Now</span>
+                          <span>View {item.name}</span>
                           <svg
                             width="14"
                             height="14"

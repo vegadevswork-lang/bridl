@@ -82,7 +82,7 @@ export function FooterSection() {
 
         <div className="b360-footer-bottom">
           <span>© 2026 Bridl360. All rights reserved.</span>
-          <span>RERA Registered ([TS-RERA Registration Number]) · Zero Buyer Brokerage</span>
+          <span>RERA Registered (TS-RERA No: A02500002220) · Zero Buyer Brokerage</span>
         </div>
       </div>
     </footer>

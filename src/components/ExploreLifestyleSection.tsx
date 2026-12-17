@@ -22,8 +22,7 @@ const LIFESTYLE_CARDS: LifestyleCard[] = [
     microLabel: 'Priority Allotment',
     tag: 'Pre-Launch',
     targetUrl: '/projects?status=New%20Launch',
-    image:
-      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=700&q=80',
+    image: '/assets/projects/godrej-epoque-neopolis-sm.webp',
     imageAlt: 'Contemporary newly launched architectural development',
   },
   {
@@ -32,8 +31,7 @@ const LIFESTYLE_CARDS: LifestyleCard[] = [
     microLabel: 'Skyline Living',
     tag: 'High-Rise',
     targetUrl: '/projects?type=apartments',
-    image:
-      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80',
+    image: '/assets/projects/brigade-barcelona-sm.webp',
     imageAlt: 'Modern residential apartment towers',
   },
   {
@@ -42,8 +40,7 @@ const LIFESTYLE_CARDS: LifestyleCard[] = [
     microLabel: 'Private Enclaves',
     tag: 'Gated Enclaves',
     targetUrl: '/projects?type=villas',
-    image:
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80',
+    image: '/assets/projects/the-roots-by-ramky-sm.webp',
     imageAlt: 'Luxury courtyard villa with pool',
   },
   {
@@ -52,8 +49,7 @@ const LIFESTYLE_CARDS: LifestyleCard[] = [
     microLabel: 'Institutional Assets',
     tag: 'Grade-A',
     targetUrl: '/projects?type=commercial',
-    image:
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80',
+    image: '/assets/projects/candeur-arbora-sm.webp',
     imageAlt: 'Modern glass commercial office building',
   },
 ];

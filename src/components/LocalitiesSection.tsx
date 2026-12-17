@@ -15,8 +15,7 @@ const LOCALITIES: LocalityCard[] = [
     name: 'Gachibowli',
     projectsCount: '32 PROJECTS',
     avgPrice: '₹8,728 / sq ft avg',
-    image:
-      'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80',
+    image: '/assets/projects/alekhya-rise-sm.webp',
     imageAlt: 'Luxury modern residential lobby and lounge in Gachibowli',
   },
   {
@@ -24,8 +23,7 @@ const LOCALITIES: LocalityCard[] = [
     name: 'Jubilee Hills',
     projectsCount: '18 PROJECTS',
     avgPrice: '₹14,500 / sq ft avg',
-    image:
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+    image: '/assets/projects/sumadhura-palais-royale-sm.webp',
     imageAlt: 'Contemporary luxury villa architecture in Jubilee Hills',
   },
   {
@@ -33,8 +31,7 @@ const LOCALITIES: LocalityCard[] = [
     name: 'Kokapet',
     projectsCount: '27 PROJECTS',
     avgPrice: '₹9,400 / sq ft avg',
-    image:
-      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+    image: '/assets/projects/brigade-barcelona-sm.webp',
     imageAlt: 'High-rise residential skyline in Kokapet Neopolis',
   },
   {
@@ -42,8 +39,7 @@ const LOCALITIES: LocalityCard[] = [
     name: 'Financial District',
     projectsCount: '24 PROJECTS',
     avgPrice: '₹8,950 / sq ft avg',
-    image:
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
+    image: '/assets/projects/myscape-palma-sm.webp',
     imageAlt: 'Grade-A commercial and mixed-use towers in Financial District',
   },
   {
@@ -51,8 +47,7 @@ const LOCALITIES: LocalityCard[] = [
     name: 'Banjara Hills',
     projectsCount: '14 PROJECTS',
     avgPrice: '₹15,200 / sq ft avg',
-    image:
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+    image: '/assets/projects/godrej-epoque-neopolis-sm.webp',
     imageAlt: 'Signature luxury residences in Banjara Hills',
   },
   {
@@ -60,8 +55,7 @@ const LOCALITIES: LocalityCard[] = [
     name: 'Kondapur',
     projectsCount: '29 PROJECTS',
     avgPrice: '₹8,150 / sq ft avg',
-    image:
-      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
+    image: '/assets/projects/silpas-rv-vibhuman-sm.webp',
     imageAlt: 'Modern gated residential community in Kondapur',
   },
   {
@@ -69,8 +63,7 @@ const LOCALITIES: LocalityCard[] = [
     name: 'Tellapur',
     projectsCount: '22 PROJECTS',
     avgPrice: '₹7,450 / sq ft avg',
-    image:
-      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
+    image: '/assets/projects/prestige-golden-grove-sm.webp',
     imageAlt: 'Contemporary villa enclaves in Tellapur',
   },
   {
@@ -78,8 +71,7 @@ const LOCALITIES: LocalityCard[] = [
     name: 'Madhapur',
     projectsCount: '21 PROJECTS',
     avgPrice: '₹9,850 / sq ft avg',
-    image:
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
+    image: '/assets/projects/candeur-arbora-sm.webp',
     imageAlt: 'Grade-A commercial spaces and residences in Madhapur',
   },
 ];
@@ -201,7 +193,7 @@ export function LocalitiesSection() {
           {visibleLocalities.map((loc, idx) => (
             <a
               key={loc.id}
-              href={`#${loc.id}`}
+              href={`/projects?locality=${encodeURIComponent(loc.name)}`}
               className="b360-locality-card"
               style={{ animationDelay: `${idx * 0.06}s` }}
             >

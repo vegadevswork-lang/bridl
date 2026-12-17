@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <rect width="80" height="80" fill="#09090B"/>
+  <path d="M26 38 L40 19 L54 38 Z" fill="none" stroke="#93C5FD" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="40" y="54" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4">AURO</text>
+</svg>

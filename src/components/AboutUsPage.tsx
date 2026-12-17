@@ -106,7 +106,7 @@ export function AboutUsPage({ onNavigate }: AboutUsPageProps) {
             </p>
             <p className="b360-about-body">
               As a RERA-registered real estate channel partner in Hyderabad
-              ([TS-RERA Registration Number]), we understand your budget and
+              (TS-RERA No: A02500002220), we understand your budget and
               family needs first. Then we show you verified homes and help you
               buy directly with zero buyer brokerage.
             </p>
@@ -215,28 +215,14 @@ export function AboutUsPage({ onNavigate }: AboutUsPageProps) {
               />
               <circle cx="260" cy="200" r="40" fill="#103492" />
               <circle cx="260" cy="200" r="32" fill="none" stroke="#93C5FD" strokeOpacity="0.45" strokeWidth="1" />
-              <text
-                x="260"
-                y="196"
-                textAnchor="middle"
-                fontSize="11.5"
-                fontWeight="700"
-                fill="#FFFFFF"
-                letterSpacing="0.04em"
-              >
-                BRIDL
-              </text>
-              <text
-                x="260"
-                y="212"
-                textAnchor="middle"
-                fontSize="9.5"
-                fontWeight="700"
-                fill="#93C5FD"
-                letterSpacing="0.06em"
-              >
-                CONSULT
-              </text>
+              <image
+                href="/assets/logo-white.png"
+                x="240"
+                y="176"
+                width="40"
+                height="48"
+                preserveAspectRatio="xMidYMid meet"
+              />
 
               <g className="b360-svg-node">
                 <rect x="30" y="64" width="148" height="56" rx="14" fill="#FFFFFF" stroke="#E4E4E7" strokeWidth="1.2" />
@@ -487,7 +473,7 @@ export function AboutUsPage({ onNavigate }: AboutUsPageProps) {
                 <span>Browse Hyderabad Projects</span>
               </button>
               <a
-                href="https://maps.app.goo.gl/KNvTW4ruxMTKmyMJ9?g_st=ac"
+                href="https://maps.app.goo.gl/PLKbTb5sQimA3MSy5?g_st=aw"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="b360-btn-secondary"
@@ -501,7 +487,7 @@ export function AboutUsPage({ onNavigate }: AboutUsPageProps) {
           <div className="b360-about-hq-map-embed">
             <iframe
               title="Bridl360 Hyderabad Consultation Office Map"
-              src="https://maps.google.com/maps?q=303%20JNTU%20Road%20beside%20Nexus%20Mall%20KPHB%20Colony%20Hyderabad&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=Bridl360%20Kukatpally%20Hyderabad&t=&z=16&ie=UTF8&iwloc=&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen

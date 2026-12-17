@@ -48,7 +48,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'Sky Deck featuring barefoot healing garden, Zen court & rooftop lounge',
       'Padel, tennis, pickleball & basketball courts at Plot 20, Neopolis',
     ],
-    image: '/assets/projects/brigade-barcelona.jpg',
+    image: '/assets/projects/brigade-barcelona.webp',
     imageAlt: 'Brigade Barcelona luxury high-rise apartments in Neopolis, Kokapet',
   },
   {
@@ -74,7 +74,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       '23 outdoor amenities including Olympic-size pool, padel, tennis & cricket pitch',
       '2–3 mins from ORR Exits 2 & 3; 10–15 mins to Financial District, Gachibowli & HITEC City',
     ],
-    image: '/assets/projects/prestige-golden-grove.jpg',
+    image: '/assets/projects/prestige-golden-grove.webp',
     imageAlt: 'Prestige Golden Grove residential towers near Tellapur, Hyderabad',
   },
   {
@@ -100,7 +100,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       '61 curated amenities including heated indoor pool, infinity pool & Miyawaki forest walk',
       'Under 10 mins to Financial District and ~3 mins to ORR Trumpet Junction',
     ],
-    image: '/assets/projects/godrej-epoque-neopolis.jpg',
+    image: '/assets/projects/godrej-epoque-neopolis.webp',
     imageAlt: 'Godrej Epoque Neopolis luxury residential towers in Kokapet, Hyderabad',
   },
   {
@@ -127,7 +127,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'Selective smart home automation, rainwater harvesting & solar water heaters',
       'Located in Kondapur near Botanical Gardens, CHIREC & HITEC City',
     ],
-    image: '/assets/projects/silpas-rv-vibhuman.jpg',
+    image: '/assets/projects/silpas-rv-vibhuman.webp',
     imageAlt: "Silpa's RV Vibhuman residential apartments in Kondapur, Hyderabad",
   },
   {
@@ -153,7 +153,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       '4.3-acre forest-themed central park, pickleball, padel, boxing ring & VRV golf',
       '2 km from 3 Metro stations; 2.6 km from malls & 3 km from hospitals in Kukatpally',
     ],
-    image: '/assets/projects/candeur-arbora.jpg',
+    image: '/assets/projects/candeur-arbora.webp',
     imageAlt: 'Candeur Arbora clubhouse and residential towers in Kukatpally, Hyderabad',
   },
   {
@@ -179,7 +179,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'IGBC Platinum pre-certified biophilic design with 76% open space',
       '4.7 km to Financial District & 5.4 km to Neopolis via Narsingi ORR Junction',
     ],
-    image: '/assets/projects/alekhya-rise.jpg',
+    image: '/assets/projects/alekhya-rise.webp',
     imageAlt: 'Alekhya Rise biophilic apartments and clubhouse in Narsingi, Hyderabad',
   },
   {
@@ -205,7 +205,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'Low-density 2-tower layout with 396 units across 33 floors',
       'Minutes from Financial District, ORR & upcoming metro station',
     ],
-    image: '/assets/projects/myscape-palma.jpg',
+    image: '/assets/projects/myscape-palma.webp',
     imageAlt: 'Myscape Palma grand entrance and residential towers in Puppalaguda, Hyderabad',
   },
   {
@@ -231,7 +231,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'Over 85% open landscape area, 5 basement parking levels & 3 lobby layers',
       'Direct ORR connectivity in Puppalaguda / Financial District corridor',
     ],
-    image: '/assets/projects/sumadhura-palais-royale.jpg',
+    image: '/assets/projects/sumadhura-palais-royale.webp',
     imageAlt: 'Sumadhura Palais Royale luxury residential towers in Puppalaguda, Hyderabad',
   },
   {
@@ -257,11 +257,17 @@ export const PROJECTS_DATA: ProjectItem[] = [
       '30+ lifestyle amenities including central courtyard park & tree-lined trails',
       'Located in Shankarpally with easy access to ORR & Financial District',
     ],
-    image: '/assets/projects/the-roots-by-ramky.jpg',
+    image: '/assets/projects/the-roots-by-ramky.webp',
     imageAlt: 'The Roots by Ramky 4 BHK villas in Shankarpally, Hyderabad',
   },
 ];
 
 export function getProjectById(id: string): ProjectItem | undefined {
   return PROJECTS_DATA.find((p) => p.id === id);
+}
+
+export function getProjectSrcSet(image: string): string | undefined {
+  if (!image.endsWith('.webp')) return undefined;
+  const sm = image.replace(/\.webp$/, '-sm.webp');
+  return `${sm} 480w, ${image} 960w`;
 }

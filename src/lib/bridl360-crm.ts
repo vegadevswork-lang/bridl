@@ -1,7 +1,7 @@
-const CRM_URL = (import.meta.env.VITE_CRM_URL || '').replace(/\/$/, '');
-const SITE_KEY = import.meta.env.VITE_CRM_SITE_KEY || '';
+import { trackLeadEvent } from './analytics';
 
 function utmFromUrl(): Record<string, string> | undefined {
+  if (typeof window === 'undefined') return undefined;
   const p = new URLSearchParams(window.location.search);
   const utm: Record<string, string> = {};
   for (const k of [
@@ -35,11 +35,8 @@ export interface CrmResult {
 export async function sendLeadToCRM(
   fields: Record<string, unknown>,
 ): Promise<CrmResult> {
-  if (!CRM_URL || !SITE_KEY) {
-    return {
-      ok: false,
-      error: 'CRM is not configured (VITE_CRM_URL / VITE_CRM_SITE_KEY).',
-    };
+  if (typeof window === 'undefined') {
+    return { ok: false, error: 'Cannot submit on server.' };
   }
 
   const body = {
@@ -50,21 +47,25 @@ export async function sendLeadToCRM(
 
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const res = await fetch(`${CRM_URL}/api/leads`, {
+      const res = await fetch('/api/lead', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-Site-Key': SITE_KEY,
         },
         body: JSON.stringify(body),
         keepalive: true,
       });
 
-      if (res.ok) return { ok: true };
+      if (res.ok) {
+        trackLeadEvent('form_submit', {
+          form_type: String(fields.formType || 'enquiry'),
+        });
+        return { ok: true };
+      }
 
       if (res.status < 500 && res.status !== 429) {
         const j = (await res.json().catch(() => ({}))) as { error?: string };
-        return { ok: false, error: j.error || `CRM returned ${res.status}` };
+        return { ok: false, error: j.error || `Request failed (${res.status})` };
       }
     } catch (e) {
       if (attempt === 2) return { ok: false, error: String(e) };

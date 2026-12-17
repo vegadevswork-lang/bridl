@@ -59,48 +59,46 @@ function CardAnimatedSvg({ type }: { type: StatItem['id'] }) {
 
         {/* Connection paths from developer nodes to center hub */}
         <g fill="none" stroke="#103492" strokeOpacity="0.22" strokeWidth="1.5">
-          <path d="M68 40 C110 40, 120 75, 160 75" />
-          <path d="M68 110 C110 110, 120 75, 160 75" />
-          <path d="M252 40 C210 40, 200 75, 160 75" />
-          <path d="M252 110 C210 110, 200 75, 160 75" />
+          <path d="M73 38 C112 38, 122 75, 160 75" />
+          <path d="M73 112 C112 112, 122 75, 160 75" />
+          <path d="M247 38 C208 38, 198 75, 160 75" />
+          <path d="M247 112 C208 112, 198 75, 160 75" />
         </g>
 
         {/* Animated data/mandate flow lines */}
         <g fill="none" stroke="#103492" strokeWidth="2" strokeLinecap="round" strokeDasharray="6 18">
-          <path d="M68 40 C110 40, 120 75, 160 75" className="b360-svg-flow" />
-          <path d="M68 110 C110 110, 120 75, 160 75" className="b360-svg-flow b360-flow-d1" />
-          <path d="M252 40 C210 40, 200 75, 160 75" className="b360-svg-flow b360-flow-d2" />
-          <path d="M252 110 C210 110, 200 75, 160 75" className="b360-svg-flow b360-flow-d3" />
+          <path d="M73 38 C112 38, 122 75, 160 75" className="b360-svg-flow" />
+          <path d="M73 112 C112 112, 122 75, 160 75" className="b360-svg-flow b360-flow-d1" />
+          <path d="M247 38 C208 38, 198 75, 160 75" className="b360-svg-flow b360-flow-d2" />
+          <path d="M247 112 C208 112, 198 75, 160 75" className="b360-svg-flow b360-flow-d3" />
         </g>
 
-        {/* Outer Developer Nodes */}
+        {/* Outer Developer Nodes with Real Builder Logos */}
         {[
-          { x: 52, y: 40, label: 'PR' },
-          { x: 52, y: 110, label: 'SB' },
-          { x: 268, y: 40, label: 'BG' },
-          { x: 268, y: 110, label: 'DLF' },
+          { x: 46, y: 38, name: 'Prestige', src: '/assets/builders/prestige.svg' },
+          { x: 46, y: 112, name: 'Godrej', src: '/assets/builders/godrej.svg' },
+          { x: 274, y: 38, name: 'Brigade', src: '/assets/builders/brigade.svg' },
+          { x: 274, y: 112, name: 'Candeur', src: '/assets/builders/candeur.png' },
         ].map((node, i) => (
-          <g key={node.label} className={`b360-svg-node b360-node-${i + 1}`}>
+          <g key={node.name} className={`b360-svg-node b360-node-${i + 1}`}>
             <rect
-              x={node.x - 18}
-              y={node.y - 14}
-              width="36"
-              height="28"
+              x={node.x - 27}
+              y={node.y - 15}
+              width="54"
+              height="30"
               rx="8"
               fill="#FFFFFF"
               stroke="#E4E4E7"
               strokeWidth="1.2"
             />
-            <text
-              x={node.x}
-              y={node.y + 4}
-              textAnchor="middle"
-              fontSize="10"
-              fontWeight="700"
-              fill="#09090B"
-            >
-              {node.label}
-            </text>
+            <image
+              href={node.src}
+              x={node.x - 22}
+              y={node.y - 11}
+              width="44"
+              height="22"
+              preserveAspectRatio="xMidYMid meet"
+            />
           </g>
         ))}
 
@@ -116,17 +114,14 @@ function CardAnimatedSvg({ type }: { type: StatItem['id'] }) {
           className="b360-svg-pulse-ring"
         />
         <circle cx="160" cy="75" r="20" fill="#103492" />
-        <text
-          x="160"
-          y="79"
-          textAnchor="middle"
-          fontSize="10"
-          fontWeight="700"
-          fill="#FFFFFF"
-          letterSpacing="0.04em"
-        >
-          360°
-        </text>
+        <image
+          href="/assets/logo-white.png"
+          x="148"
+          y="61"
+          width="24"
+          height="28"
+          preserveAspectRatio="xMidYMid meet"
+        />
       </svg>
     );
   }

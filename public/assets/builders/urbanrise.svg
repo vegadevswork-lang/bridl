@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <rect width="80" height="80" fill="#0F172A"/>
+  <path d="M24 38 V24 M34 38 V19 M46 38 V19 M56 38 V24 M20 38 H60" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="40" y="54" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1">URBANRISE</text>
+</svg>

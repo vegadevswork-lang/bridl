@@ -7,7 +7,7 @@ interface ContactPageProps {
   onNavigate: (path: string) => void;
 }
 
-const MAPS_URL = 'https://maps.app.goo.gl/KNvTW4ruxMTKmyMJ9?g_st=ac';
+const MAPS_URL = 'https://maps.app.goo.gl/PLKbTb5sQimA3MSy5?g_st=aw';
 
 const HYD_LOCATIONS = [
   'Gachibowli',
@@ -517,7 +517,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               <div className="b360-contact-map-frame">
                 <iframe
                   title="Bridl360 Hyderabad Office Location"
-                  src="https://maps.google.com/maps?q=303%20JNTU%20Road%20beside%20Nexus%20Mall%20KPHB%20Colony%20Hyderabad&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  src="https://maps.google.com/maps?q=Bridl360%20Kukatpally%20Hyderabad&t=&z=16&ie=UTF8&iwloc=&output=embed"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <rect width="80" height="80" fill="#103492"/>
+  <circle cx="40" cy="30" r="9" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+  <path d="M35 30 L40 24 L45 30 L40 36 Z" fill="#FFFFFF"/>
+  <text x="40" y="54" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4">SOBHA</text>
+</svg>

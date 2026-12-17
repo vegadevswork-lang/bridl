@@ -9,13 +9,20 @@ interface PartnerLogo {
 
 const PARTNERS: PartnerLogo[] = [
   { id: 'prestige', name: 'Prestige Group', logo: '/assets/builders/prestige.svg', monogram: 'PR' },
-  { id: 'sobha', name: 'Sobha Limited', logo: '/assets/builders/sobha.svg', monogram: 'SB' },
-  { id: 'brigade', name: 'Brigade Group', logo: '/assets/builders/brigade.svg', monogram: 'BG' },
   { id: 'godrej', name: 'Godrej Properties', logo: '/assets/builders/godrej.svg', monogram: 'GD' },
-  { id: 'dlf', name: 'DLF Limited', logo: '/assets/builders/dlf.svg', monogram: 'DLF' },
-  { id: 'lodha', name: 'Lodha Group', monogram: 'LD' },
-  { id: 'aparna', name: 'Aparna Constructions', monogram: 'AP' },
-  { id: 'myhome', name: 'My Home Group', monogram: 'MH' },
+  { id: 'brigade', name: 'Brigade Group', logo: '/assets/builders/brigade.svg', monogram: 'BG' },
+  { id: 'urbanrise', name: 'Urbanrise', logo: '/assets/builders/urbanrise.svg', monogram: 'UR' },
+  { id: 'candeur', name: 'Candeur Developers', logo: '/assets/builders/candeur.png', monogram: 'CD' },
+  { id: 'rajapushpa', name: 'Rajapushpa Properties', logo: '/assets/builders/rajapushpa.svg', monogram: 'RP' },
+  { id: 'lodha', name: 'Lodha Group', logo: '/assets/builders/lodha.svg', monogram: 'LD' },
+  { id: 'ramky', name: 'Ramky Estates', logo: '/assets/builders/ramky.svg', monogram: 'RM' },
+  { id: 'auro-realty', name: 'Auro Realty', logo: '/assets/builders/auro.svg', monogram: 'AR' },
+  { id: 'sas', name: 'SAS Infra', logo: '/assets/builders/sas.svg', monogram: 'SAS' },
+  { id: 'cybercity', name: 'Cybercity Builders', logo: '/assets/builders/cybercity.svg', monogram: 'CC' },
+  { id: 'bollineni', name: 'Bollineni Homes', logo: '/assets/builders/bollineni.svg', monogram: 'BL' },
+  { id: 'ira', name: 'IRA Realty', logo: '/assets/builders/ira.svg', monogram: 'IRA' },
+  { id: 'ghr', name: 'GHR Infra', logo: '/assets/builders/ghr.svg', monogram: 'GHR' },
+  { id: 'dsr', name: 'DSR Builders', logo: '/assets/builders/dsr.svg', monogram: 'DSR' },
 ];
 
 export function TrustedBySection() {

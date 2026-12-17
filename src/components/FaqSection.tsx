@@ -11,7 +11,7 @@ const HOME_FAQS = [
   },
   {
     q: 'Are all properties you show RERA-approved?',
-    a: 'Yes. Bridl360 is a RERA-registered consultant ([TS-RERA Registration Number]). RERA is the government rule that protects your booking and timeline. We always advise buyers to verify the project RERA ID before paying any token.',
+    a: 'Yes. Bridl360 is a RERA-registered consultant (TS-RERA No: A02500002220). RERA is the government rule that protects your booking and timeline. We always advise buyers to verify the project RERA ID before paying any token.',
   },
   {
     q: 'How is Bridl360 different from calling multiple property agents?',

@@ -32,16 +32,14 @@ export function FooterSection() {
         <div className="b360-footer-grid">
           <div className="b360-footer-brand-col">
             <a href="/" className="b360-footer-brand" aria-label="Bridl360 Home">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="2" y="2" width="20" height="20" rx="5" stroke="#FFFFFF" strokeWidth="1.75" />
-                <circle cx="12" cy="12" r="4.5" stroke="#93C5FD" strokeWidth="1.75" />
-                <path
-                  d="M12 2V5.5M12 18.5V22M2 12H5.5M18.5 12H22"
-                  stroke="#FFFFFF"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <img
+                src="/assets/logo-white.png"
+                alt=""
+                width={24}
+                height={28}
+                style={{ width: '24px', height: '28px', objectFit: 'contain' }}
+                aria-hidden="true"
+              />
               <span>Bridl360</span>
             </a>
             <p className="b360-footer-desc">

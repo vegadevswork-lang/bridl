@@ -56,36 +56,14 @@ export function Navbar({ currentPath = '/', onNavigate }: NavbarProps) {
             }
           }}
         >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
+          <img
+            src="/assets/logo-blue.png"
+            alt=""
+            width={24}
+            height={28}
+            style={{ width: '24px', height: '28px', objectFit: 'contain' }}
             aria-hidden="true"
-          >
-            <rect
-              x="2"
-              y="2"
-              width="20"
-              height="20"
-              rx="5"
-              stroke="#09090B"
-              strokeWidth="1.75"
-            />
-            <circle
-              cx="12"
-              cy="12"
-              r="4.5"
-              stroke="#103492"
-              strokeWidth="1.75"
-            />
-            <path
-              d="M12 2V5.5M12 18.5V22M2 12H5.5M18.5 12H22"
-              stroke="#09090B"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </svg>
+          />
           <span>Bridl360</span>
         </a>
 

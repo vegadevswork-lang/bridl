@@ -359,6 +359,9 @@ export function ChatWidget({ currentPath, onNavigate }: ChatWidgetProps) {
       'Narsingi',
       'Puppalaguda',
       'Shankarpally',
+      'Kollur',
+      'Nallagandla',
+      'Tukkuguda',
     ];
     const detectedLoc =
       localities.find((loc) => q.includes(loc.toLowerCase())) ?? 'All';

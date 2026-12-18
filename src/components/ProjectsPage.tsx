@@ -17,12 +17,15 @@ interface ProjectsPageProps {
 const LOCALITIES = [
   'All Localities',
   'Kokapet',
+  'Kollur',
   'Kondapur',
   'Kukatpally',
+  'Nallagandla',
   'Narsingi',
   'Puppalaguda',
   'Shankarpally',
   'Tellapur',
+  'Tukkuguda',
 ];
 
 const PROPERTY_TYPES: { label: string; value: 'all' | PropertyType }[] = [

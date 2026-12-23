@@ -3819,7 +3819,8 @@ function sendConsultation(params) {
 		bhk: params.bhk,
 		propertyType: params.propertyType,
 		consent: params.consent === true,
-		company_website: params.company_website || void 0
+		company_website: params.company_website || void 0,
+		formLoadedAt: params.formLoadedAt
 	});
 }
 function sendProjectEnquiry(params) {
@@ -3832,7 +3833,8 @@ function sendProjectEnquiry(params) {
 		projectName: params.project.name,
 		location: params.project.locality,
 		consent: params.consent === true,
-		company_website: params.company_website || void 0
+		company_website: params.company_website || void 0,
+		formLoadedAt: params.formLoadedAt
 	});
 }
 function sendChatCallback(params) {
@@ -3842,8 +3844,96 @@ function sendChatCallback(params) {
 		phone: params.phone,
 		message: params.lastQuestion || void 0,
 		consent: params.consent === true,
-		company_website: params.company_website || void 0
+		company_website: params.company_website || void 0,
+		formLoadedAt: params.formLoadedAt
 	});
+}
+// src/lib/validation.ts
+var DISPOSABLE_EMAIL_DOMAINS = /* @__PURE__ */ new Set([
+	"mailinator.com",
+	"tempmail.com",
+	"temp-mail.org",
+	"10minutemail.com",
+	"guerrillamail.com",
+	"yopmail.com",
+	"trashmail.com",
+	"sharklasers.com",
+	"throwawaymail.com",
+	"fakeinbox.com",
+	"dispostable.com",
+	"getnada.com",
+	"maildrop.cc",
+	"example.com",
+	"test.com"
+]);
+var FAKE_PHONE_SEQUENCES = /* @__PURE__ */ new Set([
+	"0123456789",
+	"1234567890",
+	"9876543210",
+	"0987654321",
+	"6789012345",
+	"5432109876"
+]);
+var COUNTRY_DIGIT_LENGTHS = {
+	"91": 10,
+	"1": 10,
+	"44": 10,
+	"971": 9,
+	"65": 8
+};
+function validateLeadName(rawName) {
+	const name = rawName.trim();
+	if (name.length < 2 || name.length > 80) return "Please enter your full name (2–80 characters).";
+	if (!/[a-zA-Z]{2,}/.test(name)) return "Please enter a valid name using letters.";
+	return null;
+}
+function validateLeadEmail(rawEmail, required = true) {
+	const email = rawEmail.trim().toLowerCase();
+	if (!email) return required ? "Please enter your email address." : null;
+	if (email.length > 120 || !/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)) return "Please enter a valid email address (e.g. name@gmail.com).";
+	const domain = email.split("@")[1] || "";
+	if (DISPOSABLE_EMAIL_DOMAINS.has(domain)) return "Please use a personal or work email address (disposable emails are not accepted).";
+	return null;
+}
+function validateLeadPhone(rawPhone, countryCode = "+91") {
+	const cleaned = rawPhone.trim();
+	if (!cleaned) return "Please enter your mobile number.";
+	let ccDigits = countryCode.replace(/\D/g, "") || "91";
+	let digits = cleaned.replace(/\D/g, "");
+	if (cleaned.startsWith("+")) {
+		if (digits.startsWith("91") && digits.length >= 12) {
+			ccDigits = "91";
+			digits = digits.slice(2);
+		} else if (digits.startsWith("971") && digits.length >= 12) {
+			ccDigits = "971";
+			digits = digits.slice(3);
+		} else if (digits.startsWith("44") && digits.length >= 12) {
+			ccDigits = "44";
+			digits = digits.slice(2);
+		} else if (digits.startsWith("65") && digits.length >= 10) {
+			ccDigits = "65";
+			digits = digits.slice(2);
+		} else if (digits.startsWith("1") && digits.length === 11) {
+			ccDigits = "1";
+			digits = digits.slice(1);
+		} else {
+			if (digits.length < 8 || digits.length > 15) return "Please enter a valid international phone number (8–15 digits).";
+			if (/^(\d)\1+$/.test(digits)) return "Please enter a valid phone number.";
+			return null;
+		}
+	} else if (ccDigits === "91") {
+		if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+		else if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+	}
+	if (ccDigits === "91") {
+		if (!/^[6-9]\d{9}$/.test(digits)) return "Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.";
+	} else {
+		const expectedLen = COUNTRY_DIGIT_LENGTHS[ccDigits];
+		if (expectedLen && digits.length !== expectedLen) return `Please enter a valid ${expectedLen}-digit phone number for +${ccDigits}.`;
+		if (digits.length < 7 || digits.length > 15) return "Please enter a valid phone number.";
+	}
+	if (/^(\d)\1+$/.test(digits) || FAKE_PHONE_SEQUENCES.has(digits)) return "Please enter a genuine mobile number.";
+	return null;
 }
 // src/components/ProjectDetailPage.tsx
 var TYPE_HEADINGS = {
@@ -3859,6 +3949,9 @@ function ProjectDetailPage({ projectId, onNavigate }) {
 	const [phone, setPhone] = useState("");
 	const [consent, setConsent] = useState(false);
 	const [honeypot, setHoneypot] = useState("");
+	const [formLoadedAt] = useState(() => Date.now());
+	const [formError, setFormError] = useState("");
+	const [submitting, setSubmitting] = useState(false);
 	const [isSubmitted, setIsSubmitted] = useState(false);
 	if (!project) return /* @__PURE__ */ jsxs("div", {
 		className: "b360-projects-page",
@@ -3883,16 +3976,29 @@ function ProjectDetailPage({ projectId, onNavigate }) {
 			/* @__PURE__ */ jsx(FooterSection, {})
 		]
 	});
-	const handleEnquirySubmit = (e) => {
+	const handleEnquirySubmit = async (e) => {
 		e.preventDefault();
-		sendProjectEnquiry({
+		const err = validateLeadName(name) || validateLeadEmail(email, true) || validateLeadPhone(phone, "+91");
+		if (err) {
+			setFormError(err);
+			return;
+		}
+		setSubmitting(true);
+		setFormError("");
+		const res = await sendProjectEnquiry({
 			name: name.trim(),
 			email: email.trim(),
 			phone: phone.trim(),
 			project,
 			consent,
-			company_website: honeypot
+			company_website: honeypot,
+			formLoadedAt
 		});
+		setSubmitting(false);
+		if (!res.ok) {
+			setFormError(res.error || "Could not submit enquiry. Please check your details.");
+			return;
+		}
 		setIsSubmitted(true);
 	};
 	const similarProjects = PROJECTS_DATA.filter((p) => p.propertyType === project.propertyType && p.id !== project.id).slice(0, 3);
@@ -4182,10 +4288,20 @@ function ProjectDetailPage({ projectId, onNavigate }) {
 														required: true
 													}), /* @__PURE__ */ jsx("span", { children: "I authorize Bridl360 consultants to contact me via phone, WhatsApp, or email." })]
 												}),
+												formError && /* @__PURE__ */ jsx("div", {
+													role: "alert",
+													style: {
+														fontSize: "13px",
+														color: "#dc2626",
+														fontWeight: 600
+													},
+													children: formError
+												}),
 												/* @__PURE__ */ jsx("button", {
 													type: "submit",
+													disabled: submitting,
 													className: "b360-btn-primary b360-enquiry-trigger",
-													children: /* @__PURE__ */ jsx("span", { children: "Submit Enquiry" })
+													children: /* @__PURE__ */ jsx("span", { children: submitting ? "Submitting..." : "Submit Enquiry" })
 												})
 											]
 										}),
@@ -7174,15 +7290,32 @@ function ContactPage({ onNavigate }) {
 	const [propertyType, setPropertyType] = useState("Apartments");
 	const [consent, setConsent] = useState(true);
 	const [honeypot, setHoneypot] = useState("");
+	const [formLoadedAt] = useState(() => Date.now());
+	const [formError, setFormError] = useState("");
+	const [submitting, setSubmitting] = useState(false);
 	const [isSubmitted, setIsSubmitted] = useState(false);
 	const handleStep1Submit = (e) => {
 		e.preventDefault();
+		const err = validateLeadName(name) || validateLeadEmail(email, true) || validateLeadPhone(phone, countryCode);
+		if (err) {
+			setFormError(err);
+			return;
+		}
+		setFormError("");
 		setStep(2);
 	};
 	const resolvedLocation = isCustomLocation ? customLocation.trim() || "Hyderabad" : location;
-	const handleFinalSubmit = (e) => {
+	const handleFinalSubmit = async (e) => {
 		e.preventDefault();
-		sendConsultation({
+		const err = validateLeadName(name) || validateLeadEmail(email, true) || validateLeadPhone(phone, countryCode);
+		if (err) {
+			setFormError(err);
+			setStep(1);
+			return;
+		}
+		setSubmitting(true);
+		setFormError("");
+		const res = await sendConsultation({
 			name: name.trim(),
 			email: email.trim(),
 			countryCode,
@@ -7192,8 +7325,14 @@ function ContactPage({ onNavigate }) {
 			bhk: propertyType === "Commercial Spaces" ? "Commercial" : bhk,
 			propertyType,
 			consent,
-			company_website: honeypot
+			company_website: honeypot,
+			formLoadedAt
 		});
+		setSubmitting(false);
+		if (!res.ok) {
+			setFormError(res.error || "Could not submit request. Please check your details.");
+			return;
+		}
 		setIsSubmitted(true);
 	};
 	return /* @__PURE__ */ jsxs("div", {
@@ -7508,10 +7647,22 @@ function ContactPage({ onNavigate }) {
 													type: "tel",
 													required: true,
 													value: phone,
-													onChange: (e) => setPhone(e.target.value),
+													onChange: (e) => {
+														setPhone(e.target.value);
+														if (formError) setFormError("");
+													},
 													placeholder: "99666 96961"
 												})]
 											})]
+										}),
+										formError && /* @__PURE__ */ jsx("div", {
+											role: "alert",
+											style: {
+												fontSize: "13px",
+												color: "#dc2626",
+												fontWeight: 600
+											},
+											children: formError
 										}),
 										/* @__PURE__ */ jsxs("button", {
 											type: "submit",
@@ -7631,6 +7782,15 @@ function ContactPage({ onNavigate }) {
 												required: true
 											}), /* @__PURE__ */ jsx("span", { children: "I authorize Bridl360 consultants to contact me via phone, WhatsApp, or email." })]
 										}),
+										formError && /* @__PURE__ */ jsx("div", {
+											role: "alert",
+											style: {
+												fontSize: "13px",
+												color: "#dc2626",
+												fontWeight: 600
+											},
+											children: formError
+										}),
 										/* @__PURE__ */ jsxs("div", {
 											className: "b360-step-actions",
 											children: [/* @__PURE__ */ jsx("button", {
@@ -7640,12 +7800,13 @@ function ContactPage({ onNavigate }) {
 												children: "Back"
 											}), /* @__PURE__ */ jsxs("button", {
 												type: "submit",
+												disabled: submitting,
 												className: "b360-btn-primary",
 												style: {
 													flex: 1,
 													justifyContent: "center"
 												},
-												children: [/* @__PURE__ */ jsx("span", { children: "Request Consultation" }), /* @__PURE__ */ jsx("svg", {
+												children: [/* @__PURE__ */ jsx("span", { children: submitting ? "Submitting..." : "Request Consultation" }), /* @__PURE__ */ jsx("svg", {
 													width: "16",
 													height: "16",
 													viewBox: "0 0 16 16",
@@ -9269,6 +9430,7 @@ function ChatWidget({ currentPath, onNavigate }) {
 	const [cbConsent, setCbConsent] = useState(true);
 	const [honeypot, setHoneypot] = useState("");
 	const [cbSubmitting, setCbSubmitting] = useState(false);
+	const [formLoadedAt] = useState(() => Date.now());
 	const [cbError, setCbError] = useState("");
 	const [cbSubmitted, setCbSubmitted] = useState(false);
 	const messagesEndRef = useRef(null);
@@ -9610,6 +9772,11 @@ function ChatWidget({ currentPath, onNavigate }) {
 	};
 	const handleCallbackSubmit = async (e) => {
 		e.preventDefault();
+		const validationErr = validateLeadName(cbName) || validateLeadPhone(cbPhone, "+91");
+		if (validationErr) {
+			setCbError(validationErr);
+			return;
+		}
 		setCbSubmitting(true);
 		setCbError("");
 		const contextSummary = [...messages].reverse().find((m) => m.sender === "user")?.text || (activeProject ? `Interested in ${activeProject.name} (${activeProject.locality})` : selectedLocality !== "All" || selectedType !== "all" ? `${selectedType} in ${selectedLocality}` : void 0);
@@ -9618,7 +9785,8 @@ function ChatWidget({ currentPath, onNavigate }) {
 			phone: cbPhone.trim(),
 			lastQuestion: contextSummary,
 			consent: cbConsent,
-			company_website: honeypot
+			company_website: honeypot,
+			formLoadedAt
 		});
 		setCbSubmitting(false);
 		if (!res.ok) {

@@ -2,6 +2,11 @@ import { useState } from 'react';
 import { Navbar } from './Navbar';
 import { FooterSection } from './FooterSection';
 import { sendConsultation } from '../lib/bridl360-crm';
+import {
+  validateLeadEmail,
+  validateLeadName,
+  validateLeadPhone,
+} from '../lib/validation';
 
 interface ContactPageProps {
   onNavigate: (path: string) => void;
@@ -54,10 +59,22 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
   const [propertyType, setPropertyType] = useState('Apartments');
   const [consent, setConsent] = useState(true);
   const [honeypot, setHoneypot] = useState('');
+  const [formLoadedAt] = useState(() => Date.now());
+  const [formError, setFormError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleStep1Submit = (e: React.FormEvent) => {
     e.preventDefault();
+    const err =
+      validateLeadName(name) ||
+      validateLeadEmail(email, true) ||
+      validateLeadPhone(phone, countryCode);
+    if (err) {
+      setFormError(err);
+      return;
+    }
+    setFormError('');
     setStep(2);
   };
 
@@ -65,10 +82,22 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     ? customLocation.trim() || 'Hyderabad'
     : location;
 
-  const handleFinalSubmit = (e: React.FormEvent) => {
+  const handleFinalSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const err =
+      validateLeadName(name) ||
+      validateLeadEmail(email, true) ||
+      validateLeadPhone(phone, countryCode);
+    if (err) {
+      setFormError(err);
+      setStep(1);
+      return;
+    }
 
-    void sendConsultation({
+    setSubmitting(true);
+    setFormError('');
+
+    const res = await sendConsultation({
       name: name.trim(),
       email: email.trim(),
       countryCode,
@@ -79,7 +108,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
       propertyType,
       consent,
       company_website: honeypot,
+      formLoadedAt,
     });
+
+    setSubmitting(false);
+    if (!res.ok) {
+      setFormError(res.error || 'Could not submit request. Please check your details.');
+      return;
+    }
 
     setIsSubmitted(true);
   };
@@ -315,11 +351,20 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                         type="tel"
                         required
                         value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
+                        onChange={(e) => {
+                          setPhone(e.target.value);
+                          if (formError) setFormError('');
+                        }}
                         placeholder="99666 96961"
                       />
                     </div>
                   </div>
+
+                  {formError && (
+                    <div role="alert" style={{ fontSize: '13px', color: '#dc2626', fontWeight: 600 }}>
+                      {formError}
+                    </div>
+                  )}
 
                   <button type="submit" className="b360-btn-primary b360-enquiry-trigger">
                     <span>Continue</span>
@@ -465,6 +510,12 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     </span>
                   </label>
 
+                  {formError && (
+                    <div role="alert" style={{ fontSize: '13px', color: '#dc2626', fontWeight: 600 }}>
+                      {formError}
+                    </div>
+                  )}
+
                   <div className="b360-step-actions">
                     <button
                       type="button"
@@ -473,8 +524,13 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     >
                       Back
                     </button>
-                    <button type="submit" className="b360-btn-primary" style={{ flex: 1, justifyContent: 'center' }}>
-                      <span>Request Consultation</span>
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="b360-btn-primary"
+                      style={{ flex: 1, justifyContent: 'center' }}
+                    >
+                      <span>{submitting ? 'Submitting...' : 'Request Consultation'}</span>
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                         <path
                           d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"

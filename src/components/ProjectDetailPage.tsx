@@ -8,6 +8,11 @@ import {
 import { Navbar } from './Navbar';
 import { FooterSection } from './FooterSection';
 import { sendProjectEnquiry } from '../lib/bridl360-crm';
+import {
+  validateLeadEmail,
+  validateLeadName,
+  validateLeadPhone,
+} from '../lib/validation';
 
 const TYPE_HEADINGS: Record<PropertyType, string> = {
   apartments: 'Similar Residential Apartments',
@@ -32,6 +37,9 @@ export function ProjectDetailPage({
   const [phone, setPhone] = useState('');
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState('');
+  const [formLoadedAt] = useState(() => Date.now());
+  const [formError, setFormError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   if (!project) {
@@ -54,17 +62,35 @@ export function ProjectDetailPage({
     );
   }
 
-  const handleEnquirySubmit = (e: React.FormEvent) => {
+  const handleEnquirySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const err =
+      validateLeadName(name) ||
+      validateLeadEmail(email, true) ||
+      validateLeadPhone(phone, '+91');
+    if (err) {
+      setFormError(err);
+      return;
+    }
 
-    void sendProjectEnquiry({
+    setSubmitting(true);
+    setFormError('');
+
+    const res = await sendProjectEnquiry({
       name: name.trim(),
       email: email.trim(),
       phone: phone.trim(),
       project,
       consent,
       company_website: honeypot,
+      formLoadedAt,
     });
+
+    setSubmitting(false);
+    if (!res.ok) {
+      setFormError(res.error || 'Could not submit enquiry. Please check your details.');
+      return;
+    }
 
     setIsSubmitted(true);
   };
@@ -282,8 +308,18 @@ export function ProjectDetailPage({
                       </span>
                     </label>
 
-                    <button type="submit" className="b360-btn-primary b360-enquiry-trigger">
-                      <span>Submit Enquiry</span>
+                    {formError && (
+                      <div role="alert" style={{ fontSize: '13px', color: '#dc2626', fontWeight: 600 }}>
+                        {formError}
+                      </div>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="b360-btn-primary b360-enquiry-trigger"
+                    >
+                      <span>{submitting ? 'Submitting...' : 'Submit Enquiry'}</span>
                     </button>
                   </form>
                 )}

@@ -35,10 +35,29 @@ function checkIpRateLimit(ip: string, max = 12, windowMs = 60_000) {
   return { allowed: true, retryAfter: 0 };
 }
 
+const ALLOWED_ORIGINS = [
+  'https://www.bridl360.com',
+  'https://bridl360.com',
+  'https://bridl.vercel.app',
+  'http://localhost:5173',
+  'http://localhost:4173',
+];
+
+function isAllowedOrigin(headers: Record<string, string | string[] | undefined>): boolean {
+  const originHeader = headers.origin || headers.referer;
+  const raw = Array.isArray(originHeader) ? originHeader[0] : originHeader;
+  if (!raw) return true; // Same-origin fetch without Origin header
+  return ALLOWED_ORIGINS.some((allowed) => raw.startsWith(allowed));
+}
+
 export default async function handler(req: ReqLike, res: ResLike) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  if (!isAllowedOrigin(req.headers)) {
+    return res.status(403).json({ error: 'Forbidden origin' });
   }
 
   const forwarded = req.headers['x-forwarded-for'];

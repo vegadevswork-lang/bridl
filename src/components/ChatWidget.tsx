@@ -6,6 +6,7 @@ import {
   type PropertyType,
 } from '../data/projects';
 import { sendChatCallback } from '../lib/bridl360-crm';
+import { validateLeadName, validateLeadPhone } from '../lib/validation';
 
 interface ChatWidgetProps {
   currentPath: string;
@@ -45,6 +46,7 @@ export function ChatWidget({ currentPath, onNavigate }: ChatWidgetProps) {
   const [cbConsent, setCbConsent] = useState(true);
   const [honeypot, setHoneypot] = useState('');
   const [cbSubmitting, setCbSubmitting] = useState(false);
+  const [formLoadedAt] = useState(() => Date.now());
   const [cbError, setCbError] = useState('');
   const [cbSubmitted, setCbSubmitted] = useState(false);
 
@@ -382,6 +384,13 @@ export function ChatWidget({ currentPath, onNavigate }: ChatWidgetProps) {
 
   const handleCallbackSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const validationErr =
+      validateLeadName(cbName) || validateLeadPhone(cbPhone, '+91');
+    if (validationErr) {
+      setCbError(validationErr);
+      return;
+    }
+
     setCbSubmitting(true);
     setCbError('');
 
@@ -403,6 +412,7 @@ export function ChatWidget({ currentPath, onNavigate }: ChatWidgetProps) {
       lastQuestion: contextSummary,
       consent: cbConsent,
       company_website: honeypot,
+      formLoadedAt,
     });
 
     setCbSubmitting(false);

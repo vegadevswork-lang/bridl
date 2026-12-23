@@ -87,6 +87,7 @@ export function sendConsultation(params: {
   propertyType: string;
   consent: boolean;
   company_website?: string;
+  formLoadedAt?: number;
 }) {
   return sendLeadToCRM({
     formType: 'consultation',
@@ -100,6 +101,7 @@ export function sendConsultation(params: {
     propertyType: params.propertyType,
     consent: params.consent === true,
     company_website: params.company_website || undefined,
+    formLoadedAt: params.formLoadedAt,
   });
 }
 
@@ -110,6 +112,7 @@ export function sendProjectEnquiry(params: {
   project: { id: string; name: string; locality: string };
   consent: boolean;
   company_website?: string;
+  formLoadedAt?: number;
 }) {
   return sendLeadToCRM({
     formType: 'project_enquiry',
@@ -121,6 +124,7 @@ export function sendProjectEnquiry(params: {
     location: params.project.locality,
     consent: params.consent === true,
     company_website: params.company_website || undefined,
+    formLoadedAt: params.formLoadedAt,
   });
 }
 
@@ -130,6 +134,7 @@ export function sendChatCallback(params: {
   lastQuestion?: string;
   consent: boolean;
   company_website?: string;
+  formLoadedAt?: number;
 }) {
   return sendLeadToCRM({
     formType: 'callback',
@@ -138,5 +143,6 @@ export function sendChatCallback(params: {
     message: params.lastQuestion || undefined,
     consent: params.consent === true,
     company_website: params.company_website || undefined,
+    formLoadedAt: params.formLoadedAt,
   });
 }

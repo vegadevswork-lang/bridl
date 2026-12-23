@@ -3147,11 +3147,11 @@ function FooterSection() {
 							}), /* @__PURE__ */ jsxs("ul", {
 								className: "b360-footer-links",
 								children: [
-									/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("span", { children: "303, JNTU Rd, beside Nexus Mall, KPHB Phase 6, Kukatpally, Hyderabad 500085" }) }),
+									/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("span", { children: "Flat No 303, Geetanjali Towers, Beside Nexus Mall, JNTU Road, KPHB 6th Phase, Kukatpally, Hyderabad 500085" }) }),
 									/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("span", { children: "Mon–Sun: 9:30 AM – 6:00 PM" }) }),
 									/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", {
-										href: "mailto:connect@bridl360.in",
-										children: "connect@bridl360.in"
+										href: "mailto:connect@bridl360.com",
+										children: "connect@bridl360.com"
 									}) }),
 									/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", {
 										href: "tel:+919966696961",
@@ -5365,7 +5365,7 @@ function AboutUsPage({ onNavigate }) {
 							/* @__PURE__ */ jsx("p", {
 								className: "b360-about-body",
 								style: { marginTop: "10px" },
-								children: "Bridl360, 303, JNTU Rd, beside Nexus Mall, Kukatpally Housing Board Colony, K P H B Phase 6, Kukatpally, Hyderabad, Telangana 500085. Open daily: 9:30 AM – 6:00 PM."
+								children: "Flat No 303, Geetanjali Towers, Beside Nexus Mall, JNTU Road, KPHB 6th Phase, Kukatpally, Hyderabad 500085. Open daily: 9:30 AM – 6:00 PM."
 							}),
 							/* @__PURE__ */ jsxs("div", {
 								className: "b360-cta-row",
@@ -7299,7 +7299,7 @@ function ContactPage({ onNavigate }) {
 									})] })]
 								}),
 								/* @__PURE__ */ jsxs("a", {
-									href: "mailto:connect@bridl360.in",
+									href: "mailto:connect@bridl360.com",
 									className: "b360-channel-card",
 									children: [/* @__PURE__ */ jsx("span", {
 										className: "b360-channel-icon",
@@ -7330,7 +7330,7 @@ function ContactPage({ onNavigate }) {
 										children: "Email Us"
 									}), /* @__PURE__ */ jsx("div", {
 										className: "b360-channel-val",
-										children: "connect@bridl360.in"
+										children: "connect@bridl360.com"
 									})] })]
 								}),
 								/* @__PURE__ */ jsxs("a", {
@@ -7675,12 +7675,12 @@ function ContactPage({ onNavigate }) {
 										/* @__PURE__ */ jsx("h2", {
 											className: "b360-contact-card-title",
 											style: { marginTop: "4px" },
-											children: "Bridl360, 303, JNTU Rd, beside Nexus Mall"
+											children: "Flat No 303, Geetanjali Towers, Beside Nexus Mall"
 										}),
 										/* @__PURE__ */ jsx("p", {
 											className: "b360-contact-card-sub",
 											style: { marginBottom: 0 },
-											children: "Kukatpally Housing Board Colony, K P H B Phase 6, Kukatpally, Hyderabad, Telangana 500085"
+											children: "JNTU Road, KPHB 6th Phase, Kukatpally, Hyderabad 500085"
 										})
 									] }), /* @__PURE__ */ jsx("a", {
 										href: MAPS_URL,
@@ -9555,7 +9555,7 @@ function ChatWidget({ currentPath, onNavigate }) {
 			pushMessages(userMsg, {
 				id: `bot-${Date.now()}`,
 				sender: "bot",
-				text: "Our consultation office is at 303, JNTU Road, beside Nexus Mall, KPHB Colony, Hyderabad. Phone/WhatsApp: +91 99666 96961.",
+				text: "Our consultation office is at Flat No 303, Geetanjali Towers, Beside Nexus Mall, JNTU Road, KPHB 6th Phase, Kukatpally, Hyderabad 500085. Phone/WhatsApp: +91 99666 96961.",
 				replies: [{
 					label: "Open Contact Page",
 					action: "nav:/contact"
@@ -9948,11 +9948,11 @@ var REAL_ESTATE_AGENT_SCHEMA = {
 	logo: `${SITE_ORIGIN}/assets/logo.png`,
 	image: `${SITE_ORIGIN}/assets/logo.png`,
 	telephone: "+91-9966696961",
-	email: "connect@bridl360.in",
+	email: "connect@bridl360.com",
 	priceRange: "₹₹₹",
 	address: {
 		"@type": "PostalAddress",
-		streetAddress: "Bridl360, 303, JNTU Rd, beside Nexus Mall, Kukatpally Housing Board Colony, K P H B Phase 6, Kukatpally",
+		streetAddress: "Flat No 303, Geetanjali Towers, Beside Nexus Mall, JNTU Road, KPHB 6th Phase, Kukatpally",
 		addressLocality: "Hyderabad",
 		addressRegion: "Telangana",
 		postalCode: "500085",

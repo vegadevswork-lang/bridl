@@ -460,9 +460,9 @@ export function AboutUsPage({ onNavigate }: AboutUsPageProps) {
               Visit Our Hyderabad Consultation Office
             </h2>
             <p className="b360-about-body" style={{ marginTop: '10px' }}>
-              Bridl360, 303, JNTU Rd, beside Nexus Mall, Kukatpally Housing
-              Board Colony, K P H B Phase 6, Kukatpally, Hyderabad, Telangana
-              500085. Open daily: 9:30 AM – 6:00 PM.
+              Flat No 303, Geetanjali Towers, Beside Nexus Mall, JNTU Road,
+              KPHB 6th Phase, Kukatpally, Hyderabad 500085. Open daily:
+              9:30 AM – 6:00 PM.
             </p>
             <div className="b360-cta-row" style={{ marginTop: '18px' }}>
               <button

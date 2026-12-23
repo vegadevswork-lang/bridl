@@ -159,7 +159,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               </div>
             </a>
 
-            <a href="mailto:connect@bridl360.in" className="b360-channel-card">
+            <a href="mailto:connect@bridl360.com" className="b360-channel-card">
               <span className="b360-channel-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                   <rect
@@ -182,7 +182,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               </span>
               <div>
                 <div className="b360-channel-label">Email Us</div>
-                <div className="b360-channel-val">connect@bridl360.in</div>
+                <div className="b360-channel-val">connect@bridl360.com</div>
               </div>
             </a>
 
@@ -496,11 +496,10 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 <div>
                   <span className="b360-about-kicker">HYDERABAD OFFICE · 9:30 AM – 6:00 PM</span>
                   <h2 className="b360-contact-card-title" style={{ marginTop: '4px' }}>
-                    Bridl360, 303, JNTU Rd, beside Nexus Mall
+                    Flat No 303, Geetanjali Towers, Beside Nexus Mall
                   </h2>
                   <p className="b360-contact-card-sub" style={{ marginBottom: 0 }}>
-                    Kukatpally Housing Board Colony, K P H B Phase 6, Kukatpally,
-                    Hyderabad, Telangana 500085
+                    JNTU Road, KPHB 6th Phase, Kukatpally, Hyderabad 500085
                   </p>
                 </div>
 

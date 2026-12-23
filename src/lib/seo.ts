@@ -31,12 +31,12 @@ export const REAL_ESTATE_AGENT_SCHEMA: Record<string, unknown> = {
   logo: `${SITE_ORIGIN}/assets/logo.png`,
   image: `${SITE_ORIGIN}/assets/logo.png`,
   telephone: '+91-9966696961',
-  email: 'connect@bridl360.in',
+  email: 'connect@bridl360.com',
   priceRange: '₹₹₹',
   address: {
     '@type': 'PostalAddress',
     streetAddress:
-      'Bridl360, 303, JNTU Rd, beside Nexus Mall, Kukatpally Housing Board Colony, K P H B Phase 6, Kukatpally',
+      'Flat No 303, Geetanjali Towers, Beside Nexus Mall, JNTU Road, KPHB 6th Phase, Kukatpally',
     addressLocality: 'Hyderabad',
     addressRegion: 'Telangana',
     postalCode: '500085',

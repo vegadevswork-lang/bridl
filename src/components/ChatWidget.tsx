@@ -318,7 +318,7 @@ export function ChatWidget({ currentPath, onNavigate }: ChatWidgetProps) {
       pushMessages(userMsg, {
         id: `bot-${Date.now()}`,
         sender: 'bot',
-        text: 'Our consultation office is at 303, JNTU Road, beside Nexus Mall, KPHB Colony, Hyderabad. Phone/WhatsApp: +91 99666 96961.',
+        text: 'Our consultation office is at Flat No 303, Geetanjali Towers, Beside Nexus Mall, JNTU Road, KPHB 6th Phase, Kukatpally, Hyderabad 500085. Phone/WhatsApp: +91 99666 96961.',
         replies: [
           { label: 'Open Contact Page', action: 'nav:/contact' },
           { label: 'Chat on WhatsApp', action: 'wa_general' },

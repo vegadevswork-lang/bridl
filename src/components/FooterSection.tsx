@@ -72,9 +72,9 @@ export function FooterSection() {
           <div className="b360-footer-col">
             <h3 className="b360-footer-col-title">Hyderabad Office</h3>
             <ul className="b360-footer-links">
-              <li><span>303, JNTU Rd, beside Nexus Mall, KPHB Phase 6, Kukatpally, Hyderabad 500085</span></li>
+              <li><span>Flat No 303, Geetanjali Towers, Beside Nexus Mall, JNTU Road, KPHB 6th Phase, Kukatpally, Hyderabad 500085</span></li>
               <li><span>Mon–Sun: 9:30 AM – 6:00 PM</span></li>
-              <li><a href="mailto:connect@bridl360.in">connect@bridl360.in</a></li>
+              <li><a href="mailto:connect@bridl360.com">connect@bridl360.com</a></li>
               <li><a href="tel:+919966696961">+91 99666 96961</a></li>
             </ul>
           </div>

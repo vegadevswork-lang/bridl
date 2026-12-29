@@ -171,8 +171,8 @@ export function AddPropertyPage({ onNavigate }: AddPropertyPageProps) {
                     Thank you, {submittedByName}!
                   </h2>
                   <p>
-                    <strong>{name}</strong> ({locality}) has been saved to Bridl360 CRM
-                    for quick review. Once approved by our team, it will appear live on{' '}
+                    <strong>{name}</strong> ({locality}) has been saved for Bridl360
+                    team review. Once approved in Supabase, it will appear live on{' '}
                     <strong>bridl360.com/projects</strong>.
                   </p>
                   <div style={{ display: 'flex', gap: '12px', marginTop: '18px', flexWrap: 'wrap' }}>

@@ -3416,7 +3416,7 @@ function ProjectsPage({ search = "", onNavigate }) {
 	const [dynamicProjects, setDynamicProjects] = useState([]);
 	useEffect(() => {
 		let active = true;
-		fetch("https://bridl-crm.vercel.app/api/properties").then((r) => r.ok ? r.json() : null).then((data) => {
+		fetch("/api/property").then((r) => r.ok ? r.json() : null).then((data) => {
 			if (!active || !data || !Array.isArray(data.properties)) return;
 			setDynamicProjects(data.properties);
 		}).catch(() => {});
@@ -4017,7 +4017,7 @@ function ProjectDetailPage({ projectId, onNavigate }) {
 		}
 		let active = true;
 		setLoadingDynamic(true);
-		fetch("https://bridl-crm.vercel.app/api/properties").then((r) => r.ok ? r.json() : null).then((data) => {
+		fetch("/api/property").then((r) => r.ok ? r.json() : null).then((data) => {
 			if (!active || !data || !Array.isArray(data.properties)) return;
 			const found = data.properties.find((p) => p.id === projectId) || null;
 			setDynamicProject(found);
@@ -9705,7 +9705,7 @@ function AddPropertyPage({ onNavigate }) {
 											/* @__PURE__ */ jsx("strong", { children: name }),
 											" (",
 											locality,
-											") has been saved to Bridl360 CRM for quick review. Once approved by our team, it will appear live on",
+											") has been saved for Bridl360 team review. Once approved in Supabase, it will appear live on",
 											" ",
 											/* @__PURE__ */ jsx("strong", { children: "bridl360.com/projects" }),
 											"."

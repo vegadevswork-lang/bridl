@@ -41,7 +41,7 @@ export function ProjectDetailPage({
     }
     let active = true;
     setLoadingDynamic(true);
-    fetch('https://bridl-crm.vercel.app/api/properties')
+    fetch('/api/property')
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (!active || !data || !Array.isArray(data.properties)) return;

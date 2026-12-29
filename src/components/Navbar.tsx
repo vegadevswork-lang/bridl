@@ -9,6 +9,7 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'Projects', href: '/projects', isRoute: true },
+  { label: 'List Property', href: '/add-property', isRoute: true },
   { label: 'Services', href: '/services', isRoute: true },
   { label: 'EMI Calculator', href: '/emi-calculator', isRoute: true },
   { label: 'Buyer Playbook', href: '/playbook', isRoute: true },

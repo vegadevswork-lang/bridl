@@ -3969,7 +3969,9 @@ body,
   color: var(--b360-ink-muted);
 }
 
-.b360-form-field input {
+.b360-form-field input,
+.b360-form-field select,
+.b360-form-field textarea {
   width: 100%;
   box-sizing: border-box;
   height: 42px;
@@ -3981,10 +3983,25 @@ body,
   font-family: var(--b360-font-sans);
   font-size: 13.5px;
   outline: none;
+  color-scheme: light;
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.b360-form-field input:focus {
+.b360-form-field select {
+  cursor: pointer;
+}
+
+.b360-form-field textarea {
+  height: auto;
+  min-height: 92px;
+  padding: 12px 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.b360-form-field input:focus,
+.b360-form-field select:focus,
+.b360-form-field textarea:focus {
   background-color: #f0f5ff;
   box-shadow: 0 0 0 2px rgba(16, 52, 146, 0.35);
 }

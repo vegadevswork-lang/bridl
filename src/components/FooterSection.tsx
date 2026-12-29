@@ -56,6 +56,7 @@ export function FooterSection() {
               <li><a href="/projects?type=apartments">Flats &amp; Apartments</a></li>
               <li><a href="/projects?type=villas">Luxury Villas</a></li>
               <li><a href="/projects?type=commercial">Commercial Spaces</a></li>
+              <li><a href="/add-property">List Property</a></li>
             </ul>
           </div>
 

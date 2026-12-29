@@ -19,6 +19,11 @@ var NAV_LINKS = [
 		isRoute: true
 	},
 	{
+		label: "List Property",
+		href: "/add-property",
+		isRoute: true
+	},
+	{
 		label: "Services",
 		href: "/services",
 		isRoute: true
@@ -3108,6 +3113,10 @@ function FooterSection() {
 									/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", {
 										href: "/projects?type=commercial",
 										children: "Commercial Spaces"
+									}) }),
+									/* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", {
+										href: "/add-property",
+										children: "List Property"
 									}) })
 								]
 							})]
@@ -3404,6 +3413,22 @@ function ProjectsPage({ search = "", onNavigate }) {
 	const [budget, setBudget] = useState("all");
 	const [status, setStatus] = useState("All Status");
 	const [searchQuery, setSearchQuery] = useState("");
+	const [dynamicProjects, setDynamicProjects] = useState([]);
+	useEffect(() => {
+		let active = true;
+		fetch("https://bridl-crm.vercel.app/api/properties").then((r) => r.ok ? r.json() : null).then((data) => {
+			if (!active || !data || !Array.isArray(data.properties)) return;
+			setDynamicProjects(data.properties);
+		}).catch(() => {});
+		return () => {
+			active = false;
+		};
+	}, []);
+	const allProjects = useMemo(() => {
+		const existingIds = new Set(PROJECTS_DATA.map((p) => p.id));
+		const extras = dynamicProjects.filter((p) => p && p.id && !existingIds.has(p.id));
+		return [...PROJECTS_DATA, ...extras];
+	}, [dynamicProjects]);
 	useEffect(() => {
 		const params = new URLSearchParams(search);
 		const typeParam = params.get("type");
@@ -3430,7 +3455,7 @@ function ProjectsPage({ search = "", onNavigate }) {
 	]);
 	const filteredProjects = useMemo(() => {
 		const selectedBudget = budgetOptions.find((opt) => opt.value === budget);
-		return PROJECTS_DATA.filter((item) => {
+		return allProjects.filter((item) => {
 			if (locality !== "All Localities" && item.locality !== locality) return false;
 			if (propertyType !== "all" && item.propertyType !== propertyType) return false;
 			if (bhk !== "Any BHK" && !item.bhkOptions.includes(bhk)) return false;
@@ -3446,6 +3471,7 @@ function ProjectsPage({ search = "", onNavigate }) {
 			return true;
 		});
 	}, [
+		allProjects,
 		locality,
 		propertyType,
 		bhk,
@@ -3608,14 +3634,30 @@ function ProjectsPage({ search = "", onNavigate }) {
 											/* @__PURE__ */ jsx("strong", { children: filteredProjects.length }),
 											" of",
 											" ",
-											PROJECTS_DATA.length,
+											allProjects.length,
 											" developments"
 										]
-									}), hasActiveFilters && /* @__PURE__ */ jsx("button", {
-										type: "button",
-										onClick: resetFilters,
-										className: "b360-filter-reset",
-										children: "Reset Filters"
+									}), /* @__PURE__ */ jsxs("div", {
+										style: {
+											display: "flex",
+											alignItems: "center",
+											gap: "12px"
+										},
+										children: [/* @__PURE__ */ jsx("button", {
+											type: "button",
+											onClick: () => onNavigate("/add-property"),
+											className: "b360-filter-reset",
+											style: {
+												color: "#103492",
+												fontWeight: 700
+											},
+											children: "+ List Your Property"
+										}), hasActiveFilters && /* @__PURE__ */ jsx("button", {
+											type: "button",
+											onClick: resetFilters,
+											className: "b360-filter-reset",
+											children: "Reset Filters"
+										})]
 									})]
 								})]
 							})
@@ -3848,6 +3890,29 @@ function sendChatCallback(params) {
 		formLoadedAt: params.formLoadedAt
 	});
 }
+async function submitPropertyListing(input) {
+	if (typeof window === "undefined") return {
+		ok: false,
+		error: "Cannot submit on server."
+	};
+	try {
+		const res = await fetch("/api/property", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify(input)
+		});
+		if (res.ok) return { ok: true };
+		return {
+			ok: false,
+			error: (await res.json().catch(() => ({}))).error || `Request failed (${res.status})`
+		};
+	} catch (e) {
+		return {
+			ok: false,
+			error: String(e)
+		};
+	}
+}
 // src/lib/validation.ts
 var DISPOSABLE_EMAIL_DOMAINS = /* @__PURE__ */ new Set([
 	"mailinator.com",
@@ -3942,7 +4007,28 @@ var TYPE_HEADINGS = {
 	commercial: "Similar Commercial Spaces"
 };
 function ProjectDetailPage({ projectId, onNavigate }) {
-	const project = getProjectById(projectId);
+	const staticProject = getProjectById(projectId);
+	const [dynamicProject, setDynamicProject] = useState(null);
+	const [loadingDynamic, setLoadingDynamic] = useState(!staticProject);
+	useEffect(() => {
+		if (staticProject) {
+			setLoadingDynamic(false);
+			return;
+		}
+		let active = true;
+		setLoadingDynamic(true);
+		fetch("https://bridl-crm.vercel.app/api/properties").then((r) => r.ok ? r.json() : null).then((data) => {
+			if (!active || !data || !Array.isArray(data.properties)) return;
+			const found = data.properties.find((p) => p.id === projectId) || null;
+			setDynamicProject(found);
+		}).catch(() => {}).finally(() => {
+			if (active) setLoadingDynamic(false);
+		});
+		return () => {
+			active = false;
+		};
+	}, [projectId, staticProject]);
+	const project = staticProject || dynamicProject;
 	const [isFormOpen, setIsFormOpen] = useState(false);
 	const [name, setName] = useState("");
 	const [email, setEmail] = useState("");
@@ -3953,6 +4039,20 @@ function ProjectDetailPage({ projectId, onNavigate }) {
 	const [formError, setFormError] = useState("");
 	const [submitting, setSubmitting] = useState(false);
 	const [isSubmitted, setIsSubmitted] = useState(false);
+	if (loadingDynamic) return /* @__PURE__ */ jsxs("div", {
+		className: "b360-projects-page",
+		children: [
+			/* @__PURE__ */ jsx(Navbar, {
+				currentPath: "/projects",
+				onNavigate
+			}),
+			/* @__PURE__ */ jsx("main", {
+				className: "b360-detail-not-found",
+				children: /* @__PURE__ */ jsx("p", { children: "Loading property details..." })
+			}),
+			/* @__PURE__ */ jsx(FooterSection, {})
+		]
+	});
 	if (!project) return /* @__PURE__ */ jsxs("div", {
 		className: "b360-projects-page",
 		children: [
@@ -9415,6 +9515,601 @@ function BuyerPlaybookPage({ onNavigate }) {
 		]
 	});
 }
+// src/components/AddPropertyPage.tsx
+var BHK_CHOICES = [
+	"2 BHK",
+	"3 BHK",
+	"4 BHK",
+	"4+ BHK",
+	"Commercial"
+];
+var STATUS_CHOICES = [
+	"New Launch",
+	"Under Construction",
+	"Ready to Move"
+];
+var TYPE_CHOICES = [
+	{
+		label: "Apartments",
+		value: "apartments"
+	},
+	{
+		label: "Villas",
+		value: "villas"
+	},
+	{
+		label: "Commercial",
+		value: "commercial"
+	}
+];
+var ROLE_CHOICES = [
+	"Builder",
+	"Agent",
+	"Owner"
+];
+function AddPropertyPage({ onNavigate }) {
+	const [name, setName] = useState("");
+	const [builder, setBuilder] = useState("");
+	const [locality, setLocality] = useState("");
+	const [propertyType, setPropertyType] = useState("apartments");
+	const [status, setStatus] = useState("New Launch");
+	const [bhkOptions, setBhkOptions] = useState(["3 BHK"]);
+	const [specs, setSpecs] = useState("");
+	const [priceLabel, setPriceLabel] = useState("Price on Request");
+	const [priceLakhs, setPriceLakhs] = useState("");
+	const [reraId, setReraId] = useState("");
+	const [possession, setPossession] = useState("");
+	const [landArea, setLandArea] = useState("");
+	const [overview, setOverview] = useState("");
+	const [highlightsText, setHighlightsText] = useState("");
+	const [imageUrl, setImageUrl] = useState("");
+	const [role, setRole] = useState("Builder");
+	const [submittedByName, setSubmittedByName] = useState("");
+	const [submittedByPhone, setSubmittedByPhone] = useState("");
+	const [honeypot, setHoneypot] = useState("");
+	const [formLoadedAt] = useState(() => Date.now());
+	const [submitting, setSubmitting] = useState(false);
+	const [error, setError] = useState("");
+	const [submitted, setSubmitted] = useState(false);
+	const toggleBhk = (opt) => {
+		setBhkOptions((prev) => prev.includes(opt) ? prev.filter((item) => item !== opt) : [...prev, opt]);
+	};
+	const handleSubmit = async (e) => {
+		e.preventDefault();
+		const err = validateLeadName(submittedByName) || validateLeadPhone(submittedByPhone, "+91");
+		if (err) {
+			setError(err);
+			return;
+		}
+		if (!name.trim() || !builder.trim() || !locality.trim() || !specs.trim()) {
+			setError("Please fill in property name, builder, locality, and configuration specs.");
+			return;
+		}
+		if (bhkOptions.length === 0) {
+			setError("Please select at least one configuration.");
+			return;
+		}
+		setSubmitting(true);
+		setError("");
+		const parsedLakhs = Number(priceLakhs);
+		const highlights = highlightsText.split("\n").map((line) => line.trim()).filter(Boolean).slice(0, 10);
+		const res = await submitPropertyListing({
+			name: name.trim(),
+			builder: builder.trim(),
+			locality: locality.trim(),
+			city: "Hyderabad",
+			propertyType,
+			bhkOptions,
+			specs: specs.trim(),
+			priceLakhs: Number.isFinite(parsedLakhs) && parsedLakhs > 0 ? parsedLakhs : 0,
+			priceLabel: priceLabel.trim() || "Price on Request",
+			status,
+			reraId: reraId.trim() || "On Request",
+			possession: possession.trim() || "On Request",
+			landArea: landArea.trim(),
+			overview: overview.trim(),
+			highlights,
+			imageUrl: imageUrl.trim(),
+			submittedByName: submittedByName.trim(),
+			submittedByPhone: submittedByPhone.trim(),
+			submittedByRole: role,
+			company_website: honeypot,
+			formLoadedAt
+		});
+		setSubmitting(false);
+		if (!res.ok) {
+			setError(res.error || "Could not submit property. Please try again.");
+			return;
+		}
+		setSubmitted(true);
+	};
+	const previewImage = imageUrl.trim().startsWith("http") ? imageUrl.trim() : "/assets/projects/brigade-barcelona.webp";
+	return /* @__PURE__ */ jsxs("div", {
+		className: "b360-contact-page",
+		children: [/* @__PURE__ */ jsxs("div", {
+			className: "b360-contact-top",
+			children: [
+				/* @__PURE__ */ jsx("div", {
+					className: "b360-arch-grid",
+					"aria-hidden": "true"
+				}),
+				/* @__PURE__ */ jsx(Navbar, {
+					currentPath: "/add-property",
+					onNavigate
+				}),
+				/* @__PURE__ */ jsxs("div", {
+					className: "b360-contact-container",
+					children: [
+						/* @__PURE__ */ jsxs("div", {
+							className: "b360-breadcrumb",
+							children: [
+								/* @__PURE__ */ jsx("a", {
+									href: "/",
+									onClick: (e) => {
+										e.preventDefault();
+										onNavigate("/");
+									},
+									children: "Home"
+								}),
+								/* @__PURE__ */ jsx("span", { children: "/" }),
+								/* @__PURE__ */ jsx("a", {
+									href: "/projects",
+									onClick: (e) => {
+										e.preventDefault();
+										onNavigate("/projects");
+									},
+									children: "Projects"
+								}),
+								/* @__PURE__ */ jsx("span", { children: "/" }),
+								/* @__PURE__ */ jsx("span", { children: "Add Property" })
+							]
+						}),
+						/* @__PURE__ */ jsx("h1", {
+							className: "b360-contact-title",
+							children: "List Your Property on Bridl360"
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "b360-contact-subtitle",
+							children: "Builders, developers, and channel agents can submit Hyderabad projects here. Every listing is quickly verified by our team before going live on the Projects page."
+						}),
+						/* @__PURE__ */ jsxs("div", {
+							style: {
+								display: "grid",
+								gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+								gap: "28px",
+								alignItems: "start",
+								marginTop: "28px"
+							},
+							children: [/* @__PURE__ */ jsx("div", {
+								className: "b360-contact-card",
+								children: submitted ? /* @__PURE__ */ jsxs("div", {
+									className: "b360-enquiry-success",
+									role: "status",
+									children: [
+										/* @__PURE__ */ jsx("div", {
+											className: "b360-enquiry-success-badge",
+											children: "Submitted for Verification"
+										}),
+										/* @__PURE__ */ jsxs("h2", {
+											style: {
+												margin: "10px 0 6px",
+												fontSize: "20px"
+											},
+											children: [
+												"Thank you, ",
+												submittedByName,
+												"!"
+											]
+										}),
+										/* @__PURE__ */ jsxs("p", { children: [
+											/* @__PURE__ */ jsx("strong", { children: name }),
+											" (",
+											locality,
+											") has been saved to Bridl360 CRM for quick review. Once approved by our team, it will appear live on",
+											" ",
+											/* @__PURE__ */ jsx("strong", { children: "bridl360.com/projects" }),
+											"."
+										] }),
+										/* @__PURE__ */ jsxs("div", {
+											style: {
+												display: "flex",
+												gap: "12px",
+												marginTop: "18px",
+												flexWrap: "wrap"
+											},
+											children: [/* @__PURE__ */ jsx("button", {
+												type: "button",
+												className: "b360-btn-primary",
+												onClick: () => onNavigate("/projects"),
+												children: /* @__PURE__ */ jsx("span", { children: "View Projects" })
+											}), /* @__PURE__ */ jsx("button", {
+												type: "button",
+												className: "b360-btn-secondary",
+												onClick: () => {
+													setSubmitted(false);
+													setName("");
+													setSpecs("");
+													setOverview("");
+													setHighlightsText("");
+												},
+												children: "Submit Another Property"
+											})]
+										})
+									]
+								}) : /* @__PURE__ */ jsxs("form", {
+									onSubmit: handleSubmit,
+									className: "b360-contact-form",
+									children: [
+										/* @__PURE__ */ jsx("h2", {
+											className: "b360-contact-card-title",
+											children: "Property Details"
+										}),
+										/* @__PURE__ */ jsx("p", {
+											className: "b360-contact-card-sub",
+											children: "Matches the exact card layout on our Properties page."
+										}),
+										/* @__PURE__ */ jsxs("label", {
+											className: "b360-form-field",
+											children: [/* @__PURE__ */ jsx("span", { children: "Property / Project Name *" }), /* @__PURE__ */ jsx("input", {
+												type: "text",
+												required: true,
+												value: name,
+												onChange: (e) => setName(e.target.value),
+												placeholder: "e.g. Brigade Barcelona"
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											style: {
+												display: "grid",
+												gridTemplateColumns: "1fr 1fr",
+												gap: "12px"
+											},
+											children: [/* @__PURE__ */ jsxs("label", {
+												className: "b360-form-field",
+												children: [/* @__PURE__ */ jsx("span", { children: "Builder / Developer *" }), /* @__PURE__ */ jsx("input", {
+													type: "text",
+													required: true,
+													value: builder,
+													onChange: (e) => setBuilder(e.target.value),
+													placeholder: "e.g. Brigade Group"
+												})]
+											}), /* @__PURE__ */ jsxs("label", {
+												className: "b360-form-field",
+												children: [/* @__PURE__ */ jsx("span", { children: "Locality (Hyderabad) *" }), /* @__PURE__ */ jsx("input", {
+													type: "text",
+													required: true,
+													value: locality,
+													onChange: (e) => setLocality(e.target.value),
+													placeholder: "e.g. Kokapet"
+												})]
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											style: {
+												display: "grid",
+												gridTemplateColumns: "1fr 1fr",
+												gap: "12px"
+											},
+											children: [/* @__PURE__ */ jsxs("label", {
+												className: "b360-form-field",
+												children: [/* @__PURE__ */ jsx("span", { children: "Property Type *" }), /* @__PURE__ */ jsx("select", {
+													value: propertyType,
+													onChange: (e) => setPropertyType(e.target.value),
+													children: TYPE_CHOICES.map((opt) => /* @__PURE__ */ jsx("option", {
+														value: opt.value,
+														children: opt.label
+													}, opt.value))
+												})]
+											}), /* @__PURE__ */ jsxs("label", {
+												className: "b360-form-field",
+												children: [/* @__PURE__ */ jsx("span", { children: "Project Status *" }), /* @__PURE__ */ jsx("select", {
+													value: status,
+													onChange: (e) => setStatus(e.target.value),
+													children: STATUS_CHOICES.map((s) => /* @__PURE__ */ jsx("option", {
+														value: s,
+														children: s
+													}, s))
+												})]
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											className: "b360-form-field",
+											children: [/* @__PURE__ */ jsx("span", { children: "Configurations (select all that apply) *" }), /* @__PURE__ */ jsx("div", {
+												style: {
+													display: "flex",
+													flexWrap: "wrap",
+													gap: "8px",
+													marginTop: "4px"
+												},
+												children: BHK_CHOICES.map((opt) => {
+													const active = bhkOptions.includes(opt);
+													return /* @__PURE__ */ jsx("button", {
+														type: "button",
+														onClick: () => toggleBhk(opt),
+														style: {
+															padding: "7px 12px",
+															borderRadius: "999px",
+															fontSize: "12px",
+															fontWeight: 600,
+															cursor: "pointer",
+															border: active ? "1px solid #103492" : "1px solid #cbd5e1",
+															background: active ? "#103492" : "#f8fafc",
+															color: active ? "#ffffff" : "#334155"
+														},
+														children: opt
+													}, opt);
+												})
+											})]
+										}),
+										/* @__PURE__ */ jsxs("label", {
+											className: "b360-form-field",
+											children: [/* @__PURE__ */ jsx("span", { children: "Configuration & Size Summary *" }), /* @__PURE__ */ jsx("input", {
+												type: "text",
+												required: true,
+												value: specs,
+												onChange: (e) => setSpecs(e.target.value),
+												placeholder: "e.g. 3 & 4 BHK · 2,100 - 3,200 SQ. FT."
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											style: {
+												display: "grid",
+												gridTemplateColumns: "1fr 1fr",
+												gap: "12px"
+											},
+											children: [/* @__PURE__ */ jsxs("label", {
+												className: "b360-form-field",
+												children: [/* @__PURE__ */ jsx("span", { children: "Price Label" }), /* @__PURE__ */ jsx("input", {
+													type: "text",
+													value: priceLabel,
+													onChange: (e) => setPriceLabel(e.target.value),
+													placeholder: "e.g. ₹1.8 Cr Onwards"
+												})]
+											}), /* @__PURE__ */ jsxs("label", {
+												className: "b360-form-field",
+												children: [/* @__PURE__ */ jsx("span", { children: "Starting Price (in Lakhs, optional)" }), /* @__PURE__ */ jsx("input", {
+													type: "number",
+													min: "0",
+													value: priceLakhs,
+													onChange: (e) => setPriceLakhs(e.target.value),
+													placeholder: "e.g. 180 for ₹1.8 Cr"
+												})]
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											style: {
+												display: "grid",
+												gridTemplateColumns: "1fr 1fr",
+												gap: "12px"
+											},
+											children: [/* @__PURE__ */ jsxs("label", {
+												className: "b360-form-field",
+												children: [/* @__PURE__ */ jsx("span", { children: "TS-RERA Number" }), /* @__PURE__ */ jsx("input", {
+													type: "text",
+													value: reraId,
+													onChange: (e) => setReraId(e.target.value),
+													placeholder: "e.g. P02400011156"
+												})]
+											}), /* @__PURE__ */ jsxs("label", {
+												className: "b360-form-field",
+												children: [/* @__PURE__ */ jsx("span", { children: "Possession" }), /* @__PURE__ */ jsx("input", {
+													type: "text",
+													value: possession,
+													onChange: (e) => setPossession(e.target.value),
+													placeholder: "e.g. Dec 2027 or Ready"
+												})]
+											})]
+										}),
+										/* @__PURE__ */ jsxs("label", {
+											className: "b360-form-field",
+											children: [/* @__PURE__ */ jsx("span", { children: "Land Area / Scale" }), /* @__PURE__ */ jsx("input", {
+												type: "text",
+												value: landArea,
+												onChange: (e) => setLandArea(e.target.value),
+												placeholder: "e.g. 10 Acres · 4 Towers · 35 Floors"
+											})]
+										}),
+										/* @__PURE__ */ jsxs("label", {
+											className: "b360-form-field",
+											children: [/* @__PURE__ */ jsx("span", { children: "Project Overview" }), /* @__PURE__ */ jsx("textarea", {
+												rows: 3,
+												value: overview,
+												onChange: (e) => setOverview(e.target.value),
+												placeholder: "Short honest description of the project, location advantages, and lifestyle."
+											})]
+										}),
+										/* @__PURE__ */ jsxs("label", {
+											className: "b360-form-field",
+											children: [/* @__PURE__ */ jsx("span", { children: "Key Highlights (one per line)" }), /* @__PURE__ */ jsx("textarea", {
+												rows: 3,
+												value: highlightsText,
+												onChange: (e) => setHighlightsText(e.target.value),
+												placeholder: "30,000 sq. ft. clubhouse\n5 mins to ORR Exit\n75% open green space"
+											})]
+										}),
+										/* @__PURE__ */ jsxs("label", {
+											className: "b360-form-field",
+											children: [/* @__PURE__ */ jsx("span", { children: "Cover Image URL (optional, https://...)" }), /* @__PURE__ */ jsx("input", {
+												type: "url",
+												value: imageUrl,
+												onChange: (e) => setImageUrl(e.target.value),
+												placeholder: "https://example.com/project-elevation.jpg"
+											})]
+										}),
+										/* @__PURE__ */ jsx("hr", { style: {
+											border: "none",
+											borderTop: "1px solid #e2e8f0",
+											margin: "8px 0"
+										} }),
+										/* @__PURE__ */ jsx("h3", {
+											style: {
+												margin: 0,
+												fontSize: "15px",
+												fontWeight: 700,
+												color: "#0f172a"
+											},
+											children: "Your Contact (For Verification Only)"
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											className: "b360-form-field",
+											children: [/* @__PURE__ */ jsx("span", { children: "I am submitting as" }), /* @__PURE__ */ jsx("div", {
+												style: {
+													display: "flex",
+													gap: "8px",
+													flexWrap: "wrap"
+												},
+												children: ROLE_CHOICES.map((r) => /* @__PURE__ */ jsx("button", {
+													type: "button",
+													onClick: () => setRole(r),
+													style: {
+														padding: "6px 14px",
+														borderRadius: "999px",
+														fontSize: "12px",
+														fontWeight: 600,
+														cursor: "pointer",
+														border: role === r ? "1px solid #103492" : "1px solid #cbd5e1",
+														background: role === r ? "#eff6ff" : "#ffffff",
+														color: role === r ? "#103492" : "#475569"
+													},
+													children: r
+												}, r))
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											style: {
+												display: "grid",
+												gridTemplateColumns: "1fr 1fr",
+												gap: "12px"
+											},
+											children: [/* @__PURE__ */ jsxs("label", {
+												className: "b360-form-field",
+												children: [/* @__PURE__ */ jsx("span", { children: "Your Name *" }), /* @__PURE__ */ jsx("input", {
+													type: "text",
+													required: true,
+													value: submittedByName,
+													onChange: (e) => setSubmittedByName(e.target.value),
+													placeholder: "Full name"
+												})]
+											}), /* @__PURE__ */ jsxs("label", {
+												className: "b360-form-field",
+												children: [/* @__PURE__ */ jsx("span", { children: "Mobile Number *" }), /* @__PURE__ */ jsx("input", {
+													type: "tel",
+													required: true,
+													value: submittedByPhone,
+													onChange: (e) => setSubmittedByPhone(e.target.value),
+													placeholder: "91234 56780"
+												})]
+											})]
+										}),
+										/* @__PURE__ */ jsx("input", {
+											type: "text",
+											name: "company_website",
+											value: honeypot,
+											onChange: (e) => setHoneypot(e.target.value),
+											tabIndex: -1,
+											autoComplete: "off",
+											style: { display: "none" },
+											"aria-hidden": "true"
+										}),
+										error && /* @__PURE__ */ jsx("div", {
+											role: "alert",
+											style: {
+												fontSize: "13px",
+												color: "#dc2626",
+												fontWeight: 600
+											},
+											children: error
+										}),
+										/* @__PURE__ */ jsx("button", {
+											type: "submit",
+											disabled: submitting,
+											className: "b360-btn-primary b360-enquiry-trigger",
+											children: /* @__PURE__ */ jsx("span", { children: submitting ? "Submitting..." : "Submit Property for Review" })
+										})
+									]
+								})
+							}), /* @__PURE__ */ jsxs("aside", {
+								style: {
+									position: "sticky",
+									top: "96px"
+								},
+								children: [
+									/* @__PURE__ */ jsx("div", {
+										style: {
+											fontSize: "11px",
+											fontWeight: 700,
+											letterSpacing: "0.08em",
+											textTransform: "uppercase",
+											color: "#103492",
+											marginBottom: "10px"
+										},
+										children: "Live Properties Page Preview"
+									}),
+									/* @__PURE__ */ jsxs("article", {
+										className: "b360-proj-card",
+										style: { cursor: "default" },
+										children: [/* @__PURE__ */ jsxs("div", {
+											className: "b360-proj-media",
+											children: [/* @__PURE__ */ jsx("img", {
+												src: previewImage,
+												alt: name || "Property preview",
+												className: "b360-proj-img"
+											}), /* @__PURE__ */ jsx("span", {
+												className: "b360-proj-status-badge",
+												children: status
+											})]
+										}), /* @__PURE__ */ jsxs("div", {
+											className: "b360-proj-body",
+											children: [
+												/* @__PURE__ */ jsxs("div", {
+													className: "b360-proj-top-row",
+													children: [/* @__PURE__ */ jsxs("span", {
+														className: "b360-proj-locality",
+														children: [locality || "Locality", ", Hyderabad"]
+													}), /* @__PURE__ */ jsx("span", {
+														className: "b360-proj-builder",
+														children: builder || "Builder Name"
+													})]
+												}),
+												/* @__PURE__ */ jsx("h2", {
+													className: "b360-proj-name",
+													children: name || "Your Project Name"
+												}),
+												/* @__PURE__ */ jsx("p", {
+													className: "b360-proj-specs",
+													children: specs || "3 & 4 BHK · 2,100 - 3,200 SQ. FT."
+												}),
+												/* @__PURE__ */ jsxs("div", {
+													className: "b360-proj-footer",
+													children: [/* @__PURE__ */ jsx("span", {
+														className: "b360-proj-price",
+														children: priceLabel || "Price on Request"
+													}), /* @__PURE__ */ jsx("span", {
+														className: "b360-proj-link",
+														children: "View Details →"
+													})]
+												})
+											]
+										})]
+									}),
+									/* @__PURE__ */ jsx("p", {
+										style: {
+											fontSize: "12px",
+											color: "#64748b",
+											marginTop: "12px",
+											lineHeight: 1.5
+										},
+										children: "Your contact number stays private and is only visible to Bridl360 admins for quick verification before publishing."
+									})
+								]
+							})]
+						})
+					]
+				})
+			]
+		}), /* @__PURE__ */ jsx(FooterSection, {})]
+	});
+}
 // src/components/ChatWidget.tsx
 var WHATSAPP_NUMBER = "919966696961";
 function buildWhatsAppLink(summary) {
@@ -10104,6 +10799,7 @@ var ALL_STATIC_ROUTES = [
 	"/emi-calculator",
 	"/playbook",
 	"/contact",
+	"/add-property",
 	...PROJECTS_DATA.map((p) => `/projects/${p.id}`)
 ];
 var REAL_ESTATE_AGENT_SCHEMA = {
@@ -10181,6 +10877,9 @@ function getRouteMeta(pathname) {
 	} else if (cleanPath === "/contact") {
 		title = "Contact Bridl360 Hyderabad | Book Free Visit";
 		description = "Contact Bridl360 Hyderabad for honest property advice and site visits. Visit our Kukatpally office, call 9966696961, or message on WhatsApp.";
+	} else if (cleanPath === "/add-property") {
+		title = "List Your Property in Hyderabad | Bridl360";
+		description = "Builders and real estate agents can submit Hyderabad apartments, villas, and commercial projects to list on Bridl360.";
 	} else if (cleanPath.startsWith("/projects/")) {
 		const project = getProjectById(cleanPath.replace("/projects/", ""));
 		if (project) {
@@ -10293,6 +10992,7 @@ function App({ initialPath = "/" }) {
 		if (pathname === "/emi-calculator") return /* @__PURE__ */ jsx(EMICalculatorPage, { onNavigate: navigate });
 		if (pathname === "/playbook") return /* @__PURE__ */ jsx(BuyerPlaybookPage, { onNavigate: navigate });
 		if (pathname === "/contact") return /* @__PURE__ */ jsx(ContactPage, { onNavigate: navigate });
+		if (pathname === "/add-property") return /* @__PURE__ */ jsx(AddPropertyPage, { onNavigate: navigate });
 		if (pathname.startsWith("/projects/")) {
 			const slug = pathname.replace("/projects/", "");
 			return /* @__PURE__ */ jsx(ProjectDetailPage, {

@@ -146,3 +146,51 @@ export function sendChatCallback(params: {
     formLoadedAt: params.formLoadedAt,
   });
 }
+
+export interface PropertySubmissionInput {
+  name: string;
+  locality: string;
+  city?: string;
+  propertyType: 'apartments' | 'villas' | 'commercial';
+  bhkOptions: string[];
+  specs: string;
+  priceLakhs?: number;
+  priceLabel?: string;
+  status: 'New Launch' | 'Under Construction' | 'Ready to Move';
+  builder: string;
+  reraId?: string;
+  possession?: string;
+  landArea?: string;
+  overview?: string;
+  highlights?: string[];
+  imageUrl?: string;
+  submittedByName: string;
+  submittedByPhone: string;
+  submittedByRole: 'Builder' | 'Agent' | 'Owner';
+  company_website?: string;
+  formLoadedAt?: number;
+}
+
+export async function submitPropertyListing(
+  input: PropertySubmissionInput,
+): Promise<CrmResult> {
+  if (typeof window === 'undefined') {
+    return { ok: false, error: 'Cannot submit on server.' };
+  }
+
+  try {
+    const res = await fetch('/api/property', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(input),
+    });
+
+    if (res.ok) {
+      return { ok: true };
+    }
+    const j = (await res.json().catch(() => ({}))) as { error?: string };
+    return { ok: false, error: j.error || `Request failed (${res.status})` };
+  } catch (e) {
+    return { ok: false, error: String(e) };
+  }
+}

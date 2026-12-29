@@ -18,6 +18,7 @@ export const ALL_STATIC_ROUTES: string[] = [
   '/emi-calculator',
   '/playbook',
   '/contact',
+  '/add-property',
   ...PROJECTS_DATA.map((p) => `/projects/${p.id}`),
 ];
 
@@ -109,6 +110,10 @@ export function getRouteMeta(pathname: string): RouteMeta {
     title = 'Contact Bridl360 Hyderabad | Book Free Visit';
     description =
       'Contact Bridl360 Hyderabad for honest property advice and site visits. Visit our Kukatpally office, call 9966696961, or message on WhatsApp.';
+  } else if (cleanPath === '/add-property') {
+    title = 'List Your Property in Hyderabad | Bridl360';
+    description =
+      'Builders and real estate agents can submit Hyderabad apartments, villas, and commercial projects to list on Bridl360.';
   } else if (cleanPath.startsWith('/projects/')) {
     const slug = cleanPath.replace('/projects/', '');
     const project = getProjectById(slug);

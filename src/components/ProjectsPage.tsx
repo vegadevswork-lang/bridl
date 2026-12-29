@@ -3,6 +3,7 @@ import {
   PROJECTS_DATA,
   getProjectSrcSet,
   type BhkOption,
+  type ProjectItem,
   type ProjectStatus,
   type PropertyType,
 } from '../data/projects';
@@ -102,6 +103,29 @@ export function ProjectsPage({ search = '', onNavigate }: ProjectsPageProps) {
   const [budget, setBudget] = useState('all');
   const [status, setStatus] = useState<'All Status' | ProjectStatus>('All Status');
   const [searchQuery, setSearchQuery] = useState('');
+  const [dynamicProjects, setDynamicProjects] = useState<ProjectItem[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    fetch('https://bridl-crm.vercel.app/api/properties')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!active || !data || !Array.isArray(data.properties)) return;
+        setDynamicProjects(data.properties as ProjectItem[]);
+      })
+      .catch(() => {
+        // Silent fallback to static PROJECTS_DATA
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const allProjects = useMemo(() => {
+    const existingIds = new Set(PROJECTS_DATA.map((p) => p.id));
+    const extras = dynamicProjects.filter((p) => p && p.id && !existingIds.has(p.id));
+    return [...PROJECTS_DATA, ...extras];
+  }, [dynamicProjects]);
 
   // Sync URL query params (?type=apartments|villas|commercial, ?status=New Launch)
   useEffect(() => {
@@ -153,7 +177,7 @@ export function ProjectsPage({ search = '', onNavigate }: ProjectsPageProps) {
   const filteredProjects = useMemo(() => {
     const selectedBudget = budgetOptions.find((opt) => opt.value === budget);
 
-    return PROJECTS_DATA.filter((item) => {
+    return allProjects.filter((item) => {
       if (locality !== 'All Localities' && item.locality !== locality) return false;
       if (propertyType !== 'all' && item.propertyType !== propertyType) return false;
       if (bhk !== 'Any BHK' && !item.bhkOptions.includes(bhk)) return false;
@@ -185,7 +209,7 @@ export function ProjectsPage({ search = '', onNavigate }: ProjectsPageProps) {
 
       return true;
     });
-  }, [locality, propertyType, bhk, budget, budgetOptions, status, searchQuery]);
+  }, [allProjects, locality, propertyType, bhk, budget, budgetOptions, status, searchQuery]);
 
   const hasActiveFilters =
     locality !== 'All Localities' ||
@@ -329,18 +353,29 @@ export function ProjectsPage({ search = '', onNavigate }: ProjectsPageProps) {
             <div className="b360-filter-meta">
               <span className="b360-filter-count">
                 Showing <strong>{filteredProjects.length}</strong> of{' '}
-                {PROJECTS_DATA.length} developments
+                {allProjects.length} developments
               </span>
 
-              {hasActiveFilters && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <button
                   type="button"
-                  onClick={resetFilters}
+                  onClick={() => onNavigate('/add-property')}
                   className="b360-filter-reset"
+                  style={{ color: '#103492', fontWeight: 700 }}
                 >
-                  Reset Filters
+                  + List Your Property
                 </button>
-              )}
+
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="b360-filter-reset"
+                  >
+                    Reset Filters
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>

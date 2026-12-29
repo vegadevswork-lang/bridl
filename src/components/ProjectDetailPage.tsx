@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   PROJECTS_DATA,
   getProjectById,
   getProjectSrcSet,
+  type ProjectItem,
   type PropertyType,
 } from '../data/projects';
 import { Navbar } from './Navbar';
@@ -29,7 +30,34 @@ export function ProjectDetailPage({
   projectId,
   onNavigate,
 }: ProjectDetailPageProps) {
-  const project = getProjectById(projectId);
+  const staticProject = getProjectById(projectId);
+  const [dynamicProject, setDynamicProject] = useState<ProjectItem | null>(null);
+  const [loadingDynamic, setLoadingDynamic] = useState(!staticProject);
+
+  useEffect(() => {
+    if (staticProject) {
+      setLoadingDynamic(false);
+      return;
+    }
+    let active = true;
+    setLoadingDynamic(true);
+    fetch('https://bridl-crm.vercel.app/api/properties')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!active || !data || !Array.isArray(data.properties)) return;
+        const found = (data.properties as ProjectItem[]).find((p) => p.id === projectId) || null;
+        setDynamicProject(found);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setLoadingDynamic(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [projectId, staticProject]);
+
+  const project = staticProject || dynamicProject;
 
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [name, setName] = useState('');
@@ -41,6 +69,18 @@ export function ProjectDetailPage({
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  if (loadingDynamic) {
+    return (
+      <div className="b360-projects-page">
+        <Navbar currentPath="/projects" onNavigate={onNavigate} />
+        <main className="b360-detail-not-found">
+          <p>Loading property details...</p>
+        </main>
+        <FooterSection />
+      </div>
+    );
+  }
 
   if (!project) {
     return (

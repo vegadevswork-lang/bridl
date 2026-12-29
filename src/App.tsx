@@ -16,6 +16,7 @@ import { ContactPage } from './components/ContactPage';
 import { EMICalculatorPage } from './components/EMICalculatorPage';
 import { EmiTeaserSection } from './components/EmiTeaserSection';
 import { BuyerPlaybookPage } from './components/BuyerPlaybookPage';
+import { AddPropertyPage } from './components/AddPropertyPage';
 import { ChatWidget } from './components/ChatWidget';
 import { getRouteMeta } from './lib/seo';
 import { trackLeadEvent, trackPageView } from './lib/analytics';
@@ -123,6 +124,10 @@ export function App({ initialPath = '/' }: AppProps) {
 
     if (pathname === '/contact') {
       return <ContactPage onNavigate={navigate} />;
+    }
+
+    if (pathname === '/add-property') {
+      return <AddPropertyPage onNavigate={navigate} />;
     }
 
     if (pathname.startsWith('/projects/')) {
